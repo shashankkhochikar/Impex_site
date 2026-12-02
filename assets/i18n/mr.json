@@ -225,15 +225,18 @@
       "cards": {
         "videoAd": {
           "line1": "फॉरमॅट उदाहरण",
-          "line2": "Video Ad"
+          "line2": "Video Ad",
+          "html": "फॉरमॅट उदाहरण<br />Video Ad"
         },
         "astonBand": {
           "line1": "फॉरमॅट उदाहरण",
-          "line2": "Aston Band"
+          "line2": "Aston Band",
+          "html": "फॉरमॅट उदाहरण<br />Aston Band"
         },
         "lBand": {
           "line1": "फॉरमॅट उदाहरण",
-          "line2": "L Band"
+          "line2": "L Band",
+          "html": "फॉरमॅट उदाहरण<br />L Band"
         }
       }
     },

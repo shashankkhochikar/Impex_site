@@ -351,8 +351,22 @@ html.i18n-pending body {
 }
 
 .lang-toggle[data-active="mr"] .lang-toggle__thumb,
-.lang-toggle__thumb[data-lang="mr"] {
+.lang-toggle__thumb[data-lang="mr"],
+html[data-lang="mr"] .lang-toggle__thumb {
     transform: translateX(100%);
+}
+
+html[data-lang="mr"] .lang-toggle__option[data-lang-option="en"] {
+    color: var(--lt-inactive);
+}
+
+html[data-lang="mr"] .lang-toggle__option[data-lang-option="mr"] {
+    color: var(--lt-active-fg);
+}
+
+html[data-lang="en"] .lang-toggle__option[data-lang-option="en"],
+.lang-toggle[data-active="en"] .lang-toggle__option[data-lang-option="en"] {
+    color: var(--lt-active-fg);
 }
 
 .lang-toggle__option {

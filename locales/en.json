@@ -225,15 +225,18 @@
       "cards": {
         "videoAd": {
           "line1": "Format Example",
-          "line2": "Video Ad"
+          "line2": "Video Ad",
+          "html": "Format Example<br />Video Ad"
         },
         "astonBand": {
           "line1": "Format Example",
-          "line2": "Aston Band"
+          "line2": "Aston Band",
+          "html": "Format Example<br />Aston Band"
         },
         "lBand": {
           "line1": "Format Example",
-          "line2": "L Band"
+          "line2": "L Band",
+          "html": "Format Example<br />L Band"
         }
       }
     },

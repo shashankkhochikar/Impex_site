@@ -113,7 +113,15 @@
   }
 
   async function loadDictionaries() {
-    const base = document.querySelector('script[data-i18n-base]')?.getAttribute("data-i18n-base") || "assets/i18n";
+    // Prefer embedded bundle (works on file:// and static hosts)
+    if (window.IMPEX_I18N && window.IMPEX_I18N.en && window.IMPEX_I18N.mr) {
+      dictionaries.en = window.IMPEX_I18N.en;
+      dictionaries.mr = window.IMPEX_I18N.mr;
+      return;
+    }
+    const base =
+      document.querySelector("script[data-i18n-base]")?.getAttribute("data-i18n-base") ||
+      "assets/i18n";
     const [enRes, mrRes] = await Promise.all([
       fetch(`${base}/en.json`),
       fetch(`${base}/mr.json`),
