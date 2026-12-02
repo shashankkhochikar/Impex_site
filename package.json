@@ -1,0 +1,15 @@
+{
+  "name": "impex-site",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css",
+    "build:i18n": "python _build_locales_js.py",
+    "inject": "python scripts/inject_partials.py",
+    "build": "npm run build:css && npm run build:i18n && npm run inject"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

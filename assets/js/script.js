@@ -59,10 +59,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener("impex:langchange", () => {
   refreshInjectedNavLabels();
+  refreshWhatsAppLinks();
 });
 
 document.addEventListener("impex:i18nready", () => {
   refreshInjectedNavLabels();
+  refreshWhatsAppLinks();
 });
 
 function refreshInjectedNavLabels() {
@@ -72,7 +74,19 @@ function refreshInjectedNavLabels() {
   });
 }
 
+function refreshWhatsAppLinks() {
+  const prefill = encodeURIComponent(
+    i18nText("common.whatsappPrefill", "Hi Impex, I'd like to discuss a project.")
+  );
+  const href = `https://wa.me/919503008804?text=${prefill}`;
+  document.querySelectorAll("[data-whatsapp-link]").forEach((a) => {
+    a.setAttribute("href", href);
+  });
+}
+
 function enhanceServicesDropdown() {
+  const desktopMq = window.matchMedia("(min-width: 1024px)");
+
   document.querySelectorAll("header nav > a[href='services.html']").forEach((link) => {
     if (link.closest(".nav-services")) return;
 
@@ -85,7 +99,10 @@ function enhanceServicesDropdown() {
 
     const menu = document.createElement("div");
     menu.className = "nav-services__menu";
-    menu.setAttribute("role", "menu");
+
+    const panel = document.createElement("div");
+    panel.className = "nav-services__menu-panel";
+    panel.setAttribute("role", "menu");
 
     const all = document.createElement("a");
     all.href = "services.html";
@@ -93,7 +110,7 @@ function enhanceServicesDropdown() {
     all.textContent = i18nText("nav.allServices", "All Services");
     all.setAttribute("data-i18n-nav", "nav.allServices");
     all.setAttribute("role", "menuitem");
-    menu.appendChild(all);
+    panel.appendChild(all);
 
     getServiceLinks().forEach((s) => {
       const a = document.createElement("a");
@@ -102,19 +119,56 @@ function enhanceServicesDropdown() {
       a.textContent = s.label;
       a.setAttribute("data-i18n-nav", s.key);
       a.setAttribute("role", "menuitem");
-      menu.appendChild(a);
+      panel.appendChild(a);
     });
 
+    menu.appendChild(panel);
     link.parentNode.insertBefore(wrap, link);
     wrap.appendChild(link);
     wrap.appendChild(menu);
 
-    wrap.addEventListener("mouseenter", () => link.setAttribute("aria-expanded", "true"));
-    wrap.addEventListener("mouseleave", () => link.setAttribute("aria-expanded", "false"));
+    const setOpen = (open) => {
+      wrap.classList.toggle("is-open", open);
+      link.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+
+    const syncExpanded = () => {
+      const open =
+        wrap.classList.contains("is-open") ||
+        wrap.matches(":hover") ||
+        wrap.contains(document.activeElement);
+      link.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+
+    // Desktop: click toggles dropdown instead of navigating away
+    link.addEventListener("click", (event) => {
+      if (!desktopMq.matches) return;
+      event.preventDefault();
+      setOpen(!wrap.classList.contains("is-open"));
+    });
+
+    wrap.addEventListener("mouseenter", syncExpanded);
+    wrap.addEventListener("mouseleave", () => {
+      if (!wrap.classList.contains("is-open")) {
+        link.setAttribute("aria-expanded", "false");
+      }
+    });
     wrap.addEventListener("focusin", () => link.setAttribute("aria-expanded", "true"));
     wrap.addEventListener("focusout", (e) => {
-      if (!wrap.contains(e.relatedTarget)) link.setAttribute("aria-expanded", "false");
+      if (!wrap.contains(e.relatedTarget)) {
+        setOpen(false);
+      }
     });
+
+    document.addEventListener("click", (event) => {
+      if (!wrap.contains(event.target)) setOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
+
+    desktopMq.addEventListener("change", () => setOpen(false));
   });
 }
 
@@ -353,5 +407,246 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
     });
+  });
+});
+
+// Format cards → fullscreen reference preview (video / animated demo / image)
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll(".format-preview-card");
+  const lightbox = document.getElementById("format-preview-lightbox");
+  if (!cards.length || !lightbox) return;
+
+  const img = lightbox.querySelector(".format-lightbox__img");
+  const video = lightbox.querySelector(".format-lightbox__video");
+  const demoHost = lightbox.querySelector(".format-lightbox__demo");
+  const caption = lightbox.querySelector(".format-lightbox__caption");
+  const note = lightbox.querySelector(".format-lightbox__note");
+  const closeBtn = lightbox.querySelector(".format-lightbox__close");
+  let lastFocus = null;
+  let activeMode = "image";
+
+  const hideSurface = (el) => {
+    if (!el) return;
+    el.hidden = true;
+  };
+
+  const showSurface = (el) => {
+    if (!el) return;
+    el.hidden = false;
+  };
+
+  const resetMedia = () => {
+    if (video) {
+      try {
+        video.pause();
+      } catch (_) {}
+      video.removeAttribute("src");
+      video.load();
+      hideSurface(video);
+    }
+    if (img) {
+      img.removeAttribute("src");
+      img.alt = "";
+      hideSurface(img);
+    }
+    if (demoHost) {
+      demoHost.innerHTML = "";
+      hideSurface(demoHost);
+    }
+    if (note) hideSurface(note);
+    activeMode = "image";
+  };
+
+  const escapeAttr = (value) =>
+    String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+  const buildDemo = (type, posterSrc, posterAlt) => {
+    const safeSrc = escapeAttr(posterSrc);
+    const safeAlt = escapeAttr(posterAlt);
+    const bg = `<img class="format-demo__bg" src="${safeSrc}" alt="${safeAlt}" />`;
+
+    const demos = {
+      scroll: `
+        <div class="format-demo" data-demo-type="scroll">
+          ${bg}
+          <div class="format-demo__scroll" aria-hidden="true">
+            <div class="format-demo__scroll-track">
+              <span>Your brand offer scrolls here during live news · Call now · Limited-time launch</span>
+              <span>Your brand offer scrolls here during live news · Call now · Limited-time launch</span>
+            </div>
+          </div>
+        </div>`,
+      aston: `
+        <div class="format-demo" data-demo-type="aston">
+          ${bg}
+          <div class="format-demo__aston" aria-hidden="true">
+            <div class="format-demo__aston-accent"></div>
+            <div class="format-demo__aston-body">
+              <div class="format-demo__aston-brand">Sponsored by Your Brand</div>
+              <div class="format-demo__aston-line">Lower-third presence while the story continues</div>
+            </div>
+          </div>
+        </div>`,
+      lband: `
+        <div class="format-demo" data-demo-type="lband">
+          ${bg}
+          <div class="format-demo__lband" aria-hidden="true">
+            <div class="format-demo__lband-side">
+              <div class="format-demo__lband-logo">LOGO</div>
+              <div class="format-demo__lband-logo">ADS</div>
+            </div>
+            <div class="format-demo__lband-bottom">
+              <div class="format-demo__lband-text">Your Brand · L Band</div>
+            </div>
+          </div>
+        </div>`,
+      breaking: `
+        <div class="format-demo" data-demo-type="breaking">
+          ${bg}
+          <div class="format-demo__breaking-badge" aria-hidden="true">Breaking</div>
+          <div class="format-demo__breaking-band" aria-hidden="true">
+            <div class="format-demo__breaking-sponsor">Presented by Your Brand</div>
+            <div class="format-demo__breaking-copy">Brand presence tied to high-attention coverage windows</div>
+          </div>
+        </div>`,
+      headline: `
+        <div class="format-demo" data-demo-type="headline">
+          ${bg}
+          <div class="format-demo__headline-top" aria-hidden="true">
+            <span class="format-demo__headline-show">Headline Hour</span>
+            <span class="format-demo__headline-sponsor">Brought to you by Your Brand</span>
+          </div>
+          <div class="format-demo__headline-list" aria-hidden="true">
+            <div class="format-demo__headline-item"><strong>01</strong> City update — regional brief</div>
+            <div class="format-demo__headline-item"><strong>02</strong> Market watch — midday roundup</div>
+            <div class="format-demo__headline-item"><strong>03</strong> Community desk — tonight</div>
+          </div>
+        </div>`,
+    };
+
+    return demos[type] || null;
+  };
+
+  const showImage = (source, titleText) => {
+    if (!img || !source) return false;
+    hideSurface(video);
+    hideSurface(demoHost);
+    img.src = source.currentSrc || source.src;
+    img.alt = source.alt || titleText || "Format preview";
+    showSurface(img);
+    if (note) hideSurface(note);
+    activeMode = "image";
+    return true;
+  };
+
+  const openPreview = (card) => {
+    const source = card.querySelector("img");
+    const title = card.querySelector("h3");
+    const titleText = title ? title.textContent.trim() : "Format reference";
+    const preview = (card.dataset.preview || "").toLowerCase();
+    const videoSrc = card.dataset.videoSrc || "";
+    const demoType = (card.dataset.demo || "").toLowerCase();
+
+    lastFocus = document.activeElement;
+    resetMedia();
+    if (caption) caption.textContent = titleText;
+
+    let opened = false;
+
+    if (preview === "video" && video && videoSrc) {
+      hideSurface(img);
+      hideSurface(demoHost);
+      video.src = videoSrc;
+      showSurface(video);
+      if (note) hideSurface(note);
+      activeMode = "video";
+      opened = true;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          /* Autoplay may be blocked; controls remain available. */
+        });
+      }
+      video.onerror = () => {
+        if (activeMode !== "video") return;
+        resetMedia();
+        showImage(source, titleText);
+      };
+    } else if (preview === "demo" && demoHost && demoType) {
+      const markup = buildDemo(
+        demoType,
+        source ? source.currentSrc || source.src : "",
+        source ? source.alt : titleText
+      );
+      if (markup) {
+        hideSurface(img);
+        hideSurface(video);
+        demoHost.innerHTML = markup;
+        showSurface(demoHost);
+        if (note) showSurface(note);
+        activeMode = "demo";
+        opened = true;
+      }
+    }
+
+    if (!opened) {
+      if (!showImage(source, titleText)) return;
+    }
+
+    lightbox.hidden = false;
+    lightbox.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => lightbox.classList.add("is-open"));
+    document.body.classList.add("format-lightbox-open");
+    closeBtn?.focus();
+  };
+
+  const closePreview = () => {
+    if (lightbox.hidden) return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("format-lightbox-open");
+
+    if (video) {
+      try {
+        video.pause();
+      } catch (_) {}
+    }
+
+    const finish = () => {
+      lightbox.hidden = true;
+      resetMedia();
+      if (caption) caption.textContent = "";
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      lastFocus = null;
+    };
+
+    window.setTimeout(finish, 250);
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener("click", () => openPreview(card));
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openPreview(card);
+      }
+    });
+  });
+
+  closeBtn?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    closePreview();
+  });
+
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closePreview();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !lightbox.hidden) closePreview();
   });
 });

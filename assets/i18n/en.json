@@ -22,26 +22,33 @@
     "menu": "Menu",
     "servicesHeading": "Services",
     "contactHeading": "Contact",
-    "email": "info@impexservices.co.in",
+    "email": "impexkop@gmail.com",
     "websiteShort": "impexservices.co.in",
     "websiteWww": "www.impexservices.co.in",
-    "phone": "+91 98229 12267",
+    "phone": "+91 95030 08804",
     "address": "1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012",
     "emailUs": "Email us",
     "callUs": "Call us",
     "copyrightIndex": "© 2026 Impex Multiservices All Rights Reserved.",
     "copyrightAbout": "Copyright © 2026 Impex Multiservices All Rights Reserved.",
-    "companyName": "Impex Multiservices"
+    "companyName": "Impex Multiservices",
+    "phoneSecondary": "+91 98229 12267",
+    "youtube": "YouTube"
   },
   "aria": {
     "breadcrumb": "Breadcrumb",
     "website": "Website",
     "email": "Email",
     "phone": "Phone",
+    "whatsapp": "Chat on WhatsApp",
     "abpMajha": "ABP Majha",
     "saamTv": "Saam TV",
     "tv9Marathi": "TV9 Marathi",
-    "zeeMarathi": "Zee Marathi"
+    "zeeMarathi": "Zee Marathi",
+    "youtube": "YouTube",
+    "prevVideo": "Previous video",
+    "nextVideo": "Next video",
+    "playVideo": "Play video"
   },
   "common": {
     "breadcrumbSeparator": "/",
@@ -64,6 +71,9 @@
     "partnersSaamTv": "Saam TV",
     "partnersTv9Marathi": "TV9 Marathi",
     "partnersZeeMarathi": "Zee Marathi",
+    "whatsappPrefill": "Hi Impex, I'd like to discuss a project.",
+    "skipToContent": "Skip to content",
+    "privacy": "Privacy",
     "copyrightYear": "© 2026",
     "section01": "(01)",
     "section02": "(02)",
@@ -89,14 +99,18 @@
       "seeAllPortfolio": "See all Portfolio",
       "contactImpex": "Contact Impex",
       "submitRequest": "Submit Request",
+      "sendEmail": "Send via Email",
+      "sendWhatsApp": "Send on WhatsApp",
       "getInTouch": "Get in touch",
       "openInGoogleMaps": "Open in Google Maps",
       "allServicesLink": "All services",
-      "backToServices": "Back to services"
+      "backToServices": "Back to services",
+      "getAQuote": "Get a Quote",
+      "chatWhatsApp": "WhatsApp"
     },
     "pricing": {
-      "pricingSection": "(Pricing)",
-      "ratesSection": "(Rates)",
+      "pricingSection": "Pricing",
+      "ratesSection": "Rates",
       "scope": "Scope",
       "pricing": "Pricing",
       "onAirFormats": "On-air formats",
@@ -123,17 +137,31 @@
   },
   "meta": {
     "index": "Impex Multiservices - TV, Digital & Brand Solutions",
+    "indexDescription": "Kolhapur full-service media partner for Maharashtra TV advertising, digital marketing, branding, print, consulting, and software—ABP Majha, Saam TV, TV9 Marathi, Zee Marathi.",
     "about": "Impex Multiservices - About Us",
+    "aboutDescription": "About Impex Multiservices: Kolhapur team for TV placement, digital, branding, print, consulting, and software across Maharashtra news partners.",
     "contact": "Impex Multiservices - Contact",
+    "contactDescription": "Contact Impex Multiservices in Kolhapur for TV ads, digital, branding, print, consulting, or software. Email, phone, WhatsApp, and office map.",
     "services": "Impex Multiservices - Services",
+    "servicesDescription": "Explore Impex services: TV advertising, digital marketing, branding, printing, consulting, and software development from brief to rollout.",
     "portfolio": "Impex Multiservices - Portfolio",
+    "portfolioDescription": "TV format examples and on-air styles Impex places on Maharashtra news channels—video ads, scrolls, bands, and interview episodes.",
     "tvAdvertising": "Impex Multiservices - TV Advertising",
+    "tvAdvertisingDescription": "Plan and place TV ads on Maharashtra news partners—video spots, scrolls, aston bands, L-bands, news branding, and interview episodes.",
     "branding": "Impex Multiservices - Branding",
+    "brandingDescription": "Brand identity, guidelines, and campaign kits built for Maharashtra TV, digital, and print production.",
     "digitalMarketing": "Impex Multiservices - Digital Marketing",
+    "digitalMarketingDescription": "Social, Meta & Google ads, content, SEO basics, and reporting aligned with your TV flights and local brand story.",
     "printing": "Impex Multiservices - Printing",
+    "printingDescription": "Brochures, flex, POS, and outdoor print timed to media flights—with artwork checks before production.",
     "consulting": "Impex Multiservices - Consulting",
+    "consultingDescription": "Media mix, budgets, and go-to-market consulting grounded in Maharashtra TV partnerships and local realities.",
     "softwareDevelopment": "Impex Multiservices - Website, AI & Mobile App Development",
-    "softwareDevelopmentDescription": "Impex software development: business websites, practical AI assistants, and mobile apps paired with TV, digital, and branding campaigns."
+    "softwareDevelopmentDescription": "Impex software development: business websites, practical AI assistants, and mobile apps paired with TV, digital, and branding campaigns.",
+    "privacy": "Impex Multiservices - Privacy",
+    "privacyDescription": "How Impex Multiservices handles contact form, WhatsApp, and language preferences—no server-side form storage.",
+    "notFound": "Page not found - Impex Multiservices",
+    "notFoundDescription": "The page you requested was not found. Return home or contact Impex Multiservices."
   },
   "alt": {
     "impexMultiservices": "Impex Multiservices",
@@ -175,18 +203,22 @@
   },
   "index": {
     "hero": {
-      "title": "Full-Service Media & Marketing — TV, Digital, Branding, Print, Consulting & Software",
-      "subtitle": "Kolhapur partner for end-to-end campaigns—Maharashtra TV on ABP Majha, Saam TV, TV9 Marathi, and Zee Marathi, plus digital, identity, print, and strategy."
+      "brand": "Impex Multiservices",
+      "title": "TV, digital & brand campaigns for Maharashtra",
+      "subtitle": "Kolhapur partner for end-to-end work—on-air with ABP Majha, Saam TV, TV9 Marathi, and Zee Marathi, plus digital, identity, print, and strategy."
     },
     "aboutSection": {
-      "labelLeft": "(About Us)",
+      "labelLeft": "About Us",
       "heading": "We are Impex Multiservices",
       "tagline": "Kolhapur full-service media & marketing partner",
       "paragraph1": "Impex Multiservices is based in Kolhapur and helps businesses grow across TV, digital, branding, print, consulting, and software. Television remains a core strength—we plan and place ads, scrolls, aston bands, L-bands, and news branding on regional news—while the same team supports campaigns that need online reach, identity systems, production print, strategy, and digital products.",
       "paragraph2": "We work with leading Maharashtra news partners including ABP Majha, Saam TV, TV9 Marathi, and Zee Marathi for on-air proof, and coordinate creative and rollout for your other pillars in one place. From brief to delivery, we keep the process straightforward so local and regional brands can build visibility without juggling multiple vendors."
     },
+    "partnersSection": {
+      "label": "Channel partners"
+    },
     "servicesSection": {
-      "label": "(Services)",
+      "label": "Services",
       "items": {
         "tvAdvertising": {
           "title": "TV Advertising",
@@ -222,6 +254,15 @@
     },
     "portfolioSection": {
       "heading": "SELECTED WORKS",
+      "slides": {
+        "videoAd": "Video Ad",
+        "astonBand": "Aston Band",
+        "lBand": "L Band",
+        "scrollingAd": "Scrolling Ad",
+        "tvReach": "TV Reach",
+        "campaignStill": "Campaign Still",
+        "digitalProduct": "Digital Product"
+      },
       "cards": {
         "videoAd": {
           "line1": "Format Example",
@@ -240,40 +281,36 @@
         }
       }
     },
-    "pricingSection": {
-      "packages": {
-        "tvAdvertising": {
-          "title": "TV Advertising",
-          "description": "Spots, scrolls, bands, and news branding on partner Maharashtra channels.",
-          "scopeValue": "On-air formats",
-          "pricingValue": "By slot & channel"
-        },
-        "digitalMarketing": {
-          "title": "Digital Marketing",
-          "description": "Social, search, and campaign support alongside your offline media.",
-          "scopeValue": "Campaign-led",
-          "pricingValue": "By plan"
-        },
-        "brandingPrint": {
-          "title": "Branding & Print",
-          "description": "Identity, design assets, and print production for campaigns and retail.",
-          "scopeValue": "Brand & print",
-          "pricingValue": "By deliverable"
-        },
-        "consulting": {
-          "title": "Consulting",
-          "description": "Media strategy, mix planning, and campaign consulting before rollout.",
-          "scopeValue": "Strategy",
-          "pricingValue": "Custom plan"
-        },
-        "softwareDevelopment": {
-          "title": "Software Development",
-          "description": "Websites, AI tools, and mobile apps for sales and operations.",
-          "scopeValue": "Product build",
-          "pricingValue": "By feature set"
-        }
-      }
+    "closingSection": {
+      "label": "Start a project",
+      "heading": "Tell us what you need",
+      "body": "Share the pillar, timeline, and goals—we’ll confirm scope and next steps. Prefer WhatsApp? Message us with the same brief."
     }
+  },
+  "privacyPage": {
+    "breadcrumbCurrent": "Privacy",
+    "heading": "Privacy",
+    "intro": "This page explains how the Impex Multiservices website handles information you share when contacting us.",
+    "sectionContact": {
+      "heading": "Contact form and WhatsApp",
+      "body": "The contact form opens your device’s email app (mailto) or WhatsApp with a pre-filled message. Messages are not stored on this website’s servers. Delivery depends on your email or WhatsApp client."
+    },
+    "sectionLang": {
+      "heading": "Language preference",
+      "body": "Your English / Marathi language choice is saved in your browser’s localStorage (key: impex-lang) so the site can remember it on later visits. You can clear it by clearing site data in your browser."
+    },
+    "sectionThird": {
+      "heading": "Third parties",
+      "body": "We load fonts from Google Fonts and maps embeds from Google Maps when you visit pages that include them. Those services may process technical data under their own policies."
+    },
+    "sectionContactUs": {
+      "heading": "Questions",
+      "body": "Email impexkop@gmail.com or call +91 95030 08804 / +91 98229 12267."
+    }
+  },
+  "notFoundPage": {
+    "heading": "Page not found",
+    "body": "That URL isn’t on this site. Head home or contact Impex."
   },
   "about": {
     "breadcrumbCurrent": "About",
@@ -287,7 +324,7 @@
     "paragraph1": "Impex Multiservices is a Kolhapur-based partner for TV advertising, digital marketing, branding, printing, consulting, and software development. Television remains a specialty—Marathi news and entertainment placements from spots to on-air branding—and we extend the same team to online campaigns, identity, print, strategy, and digital products.",
     "paragraph2": "Our team works with you from the first brief through creative, media planning, and delivery across pillars. Whether you need Maharashtra TV reach, a digital layer, refreshed branding, campaign print, or consulting on your media mix, Impex keeps execution practical and partner-focused, rooted in Kolhapur.",
     "process": {
-      "sectionLabel": "(How we work)",
+      "sectionLabel": "How we work",
       "heading": "From brief to delivery & measurement — one path across TV, digital, brand, print, consulting, and software.",
       "stepBrief": {
         "title": "Brief",
@@ -312,7 +349,7 @@
       }
     },
     "capabilities": {
-      "sectionLabel": "(Capabilities)",
+      "sectionLabel": "Capabilities",
       "tvAdvertising": {
         "description": "Spots, scrolls, bands, and news branding on ABP Majha, Saam TV, TV9 Marathi, Zee Marathi, and related formats."
       },
@@ -333,7 +370,7 @@
       }
     },
     "whyPartner": {
-      "sectionLabel": "(Why partner with Impex)",
+      "sectionLabel": "Why partner with Impex",
       "stat1": {
         "title": "Trusted on leading Marathi news channels",
         "label": "Channel relationships"
@@ -351,11 +388,11 @@
         "label": "Partner-focused delivery"
       }
     },
-    "channelPartnersSectionLabel": "(Channel partners)"
+    "channelPartnersSectionLabel": "Channel partners"
   },
   "contact": {
     "breadcrumbCurrent": "Contact",
-    "sectionLabel": "(Contact)",
+    "sectionLabel": "Contact",
     "heading": "Get In Touch",
     "intro": "Tell us what you need — TV advertising, digital marketing, branding, printing, consulting, software development, or a combination — and we’ll confirm scope, timing, and next steps.",
     "emailUsHeading": "Email Us",
@@ -373,7 +410,12 @@
       "categorySoftwareDevelopment": "Software Development",
       "categoryOther": "Other",
       "emailAddress": "Email Address *",
-      "yourMessage": "Your Message *"
+      "yourMessage": "Your Message *",
+      "sendEmail": "Send via Email",
+      "sendWhatsApp": "Send on WhatsApp",
+      "hintEmail": "Your email app should open with this message. If it does not, email impexkop@gmail.com directly.",
+      "hintWhatsApp": "WhatsApp should open with this message. If it does not, message +91 95030 08804.",
+      "validationError": "Please fill in all required fields with a valid email."
     },
     "partnerships": {
       "label": "Partnerships",
@@ -386,7 +428,7 @@
       "addressRepeat": "1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012"
     },
     "faq": {
-      "sectionLabel": "(Frequently Asked Questions)",
+      "sectionLabel": "Frequently Asked Questions",
       "q1": {
         "question": "What does Impex Multiservices handle end to end?",
         "answer": "We support TV advertising (spots, scrolls, bands, news branding, interview episodes), digital marketing, branding, printing, consulting, and software development (websites, AI, mobile apps) — from strategy and creative through placement, production, and delivery. Share your pillar and timeline and we’ll outline what we handle in-house versus what needs channel or vendor coordination."
@@ -397,7 +439,7 @@
       },
       "q3": {
         "question": "How do I book a slot or start a project?",
-        "answer": "Submit the contact form or email info@impexservices.co.in with your category, air dates, duration, and any brand guidelines. We confirm availability, share a brief scope and quote, and begin production after your approval and any required advance — call +91 98229 12267 if you need to move quickly."
+        "answer": "Submit the contact form or email impexkop@gmail.com with your category, air dates, duration, and any brand guidelines. We confirm availability, share a brief scope and quote, and begin production after your approval and any required advance — call +91 95030 08804 or +91 98229 12267 if you need to move quickly."
       },
       "q4": {
         "question": "What lead time should I plan for?",
@@ -412,7 +454,7 @@
     },
     "heading": "Media, branding & growth.",
     "intro": "Kolhapur partner for TV advertising, digital marketing, branding, printing, consulting, and software development—one team from brief to rollout. Explore each pillar for formats, process, and how we quote work.",
-    "gridSectionLabel": "(Services)",
+    "gridSectionLabel": "Services",
     "cards": {
       "tvAdvertising": {
         "description": "Maharashtra news TV placements—spots, scrolls, aston and L-bands, news branding, and interview episodes—with partner channel coordination."
@@ -434,7 +476,7 @@
       }
     },
     "rates": {
-      "sectionLabel": "(Rates)",
+      "sectionLabel": "Rates",
       "intro": "Every engagement is custom. Scope, channels, quantities, and timelines shape the quote—we recommend options after we understand your goals.",
       "tvAdvertising": {
         "description": "Channel, format, and flight length drive cost."
@@ -467,7 +509,8 @@
       "formats": "Formats",
       "portfolio": "Portfolio"
     },
-    "heading": "Work across TV formats and integrated brand campaigns on Maharashtra news channels",
+    "heading": "TV format examples we place on Maharashtra news channels",
+    "note": "These are representative on-air styles—not client case studies. For a real campaign reel, contact us.",
     "filters": {
       "all": "All",
       "videoAds": "Video Ads",
@@ -568,6 +611,14 @@
       "factor1": "Channel and program inventory",
       "factor2": "Format mix (spot, scroll, band, episode)",
       "factor3": "Flight length and dayparts"
+    },
+    "youtubeIntro": "See sample formats and campaign work on our YouTube channel.",
+    "youtubeCta": "Watch on YouTube",
+    "youtubeSection": {
+      "label": "On YouTube",
+      "heading": "Campaign & format references",
+      "body": "Watch real spots, scrolls, bands, and interview work from our channel—swipe or use the arrows to browse.",
+      "viewChannel": "View channel"
     }
   },
   "branding": {

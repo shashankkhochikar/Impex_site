@@ -41,9 +41,18 @@ if bird_bbox:
 side = max(bird.size)
 fav = Image.new("RGBA", (side, side), (0, 0, 0, 0))
 fav.paste(bird, ((side - bird.size[0]) // 2, (side - bird.size[1]) // 2), bird)
-fav64 = fav.resize((64, 64), Image.Resampling.LANCZOS)
+# Pad slightly so the bird reads clearly in browser tabs
+padded = Image.new("RGBA", (72, 72), (0, 0, 0, 0))
+bird_sm = fav.resize((56, 56), Image.Resampling.LANCZOS)
+padded.paste(bird_sm, (8, 8), bird_sm)
+fav64 = padded.resize((64, 64), Image.Resampling.LANCZOS)
+fav32 = padded.resize((32, 32), Image.Resampling.LANCZOS)
+fav16 = padded.resize((16, 16), Image.Resampling.LANCZOS)
 fav64.save(fav_png)
-fav_rgb = Image.new("RGB", (64, 64), (10, 10, 10))
-fav_rgb.paste(fav64, (0, 0), fav64)
-fav_rgb.save(fav_jpg, quality=92)
+fav16.save(
+    r"d:\PersonalWorkspace\Impex_site\assets\images\company\favicon.ico",
+    format="ICO",
+    sizes=[(16, 16), (32, 32)],
+    append_images=[fav32],
+)
 print("favicon ok")

@@ -77,11 +77,17 @@
       document.title = t(titleEl.getAttribute("data-i18n"), document.title);
     }
 
-    // Meta description
-    const metaDesc = document.querySelector('meta[name="description"][data-i18n]');
-    if (metaDesc) {
-      metaDesc.setAttribute("content", t(metaDesc.getAttribute("data-i18n"), metaDesc.getAttribute("content") || ""));
-    }
+    // Meta description + OG/Twitter content attrs
+    document
+      .querySelectorAll(
+        'meta[name="description"][data-i18n], meta[property="og:title"][data-i18n], meta[property="og:description"][data-i18n], meta[name="twitter:title"][data-i18n], meta[name="twitter:description"][data-i18n]'
+      )
+      .forEach((meta) => {
+        meta.setAttribute(
+          "content",
+          t(meta.getAttribute("data-i18n"), meta.getAttribute("content") || "")
+        );
+      });
   }
 
   function updateToggleUI() {
