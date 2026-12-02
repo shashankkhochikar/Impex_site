@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 160" role="img" aria-label="Zee Marathi">
+  <defs>
+    <radialGradient id="zeeOrb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFD54A"/>
+      <stop offset="55%" stop-color="#F18A1F"/>
+      <stop offset="100%" stop-color="#D64B12"/>
+    </radialGradient>
+  </defs>
+  <circle cx="80" cy="80" r="70" fill="url(#zeeOrb)"/>
+  <text x="80" y="92" text-anchor="middle" fill="#111" font-family="Arial Black, Arial, sans-serif" font-size="36" font-weight="800" letter-spacing="1">ZEE</text>
+  <text x="170" y="98" fill="#E31C23" font-family="Noto Sans Devanagari, Mangal, Arial Unicode MS, sans-serif" font-size="52" font-weight="700">.0> @</text>
+</svg>

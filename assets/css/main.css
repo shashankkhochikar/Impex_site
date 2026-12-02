@@ -1,0 +1,270 @@
+/* main.css - Global Styles */
+
+/* Hide scrollbar globally but allow scrolling */
+::-webkit-scrollbar {
+    display: none;
+}
+html {
+    scrollbar-width: none;
+}
+
+/* Base resets that Tailwind doesn't cover */
+html {
+    overflow-x: clip;
+    --header-offset: 5.5rem;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+}
+
+html.mobile-menu-open,
+body.mobile-menu-open {
+    overflow: hidden;
+}
+
+/* Transparent gradient header — solid at top, fades out */
+.site-header {
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 10, 10, 0.92) 0%,
+        rgba(10, 10, 10, 0.55) 45%,
+        rgba(10, 10, 10, 0.15) 75%,
+        transparent 100%
+    );
+    border-bottom: none;
+    padding-bottom: 1.25rem;
+}
+
+/* Mobile / tablet menu panel */
+.site-mobile-menu {
+    top: var(--header-offset);
+    max-height: calc(100dvh - var(--header-offset) - 1rem);
+    width: min(280px, calc(100vw - 2rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Footer link columns — stack on phones */
+.site-footer-links {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    width: 100%;
+    min-width: 0;
+}
+
+@media (min-width: 640px) {
+    .site-footer-links {
+        flex-direction: row;
+        gap: 3rem;
+        justify-content: space-between;
+    }
+}
+
+@media (min-width: 768px) {
+    .site-footer-links {
+        gap: 4rem;
+        justify-content: flex-end;
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-footer-links {
+        gap: 6rem;
+        width: 50%;
+    }
+}
+
+.site-footer-links > div {
+    min-width: 0;
+}
+
+.site-footer-email {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Utility for text-stroke if needed later */
+.text-stroke {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+    color: transparent;
+}
+
+/* Custom cursor — desktop / fine pointer only */
+@media (hover: hover) and (pointer: fine) {
+    html.has-custom-cursor,
+    html.has-custom-cursor body,
+    html.has-custom-cursor a,
+    html.has-custom-cursor button,
+    html.has-custom-cursor input,
+    html.has-custom-cursor textarea,
+    html.has-custom-cursor select,
+    html.has-custom-cursor label,
+    html.has-custom-cursor summary,
+    html.has-custom-cursor [role="button"],
+    html.has-custom-cursor .cursor-pointer {
+        cursor: none !important;
+    }
+}
+
+.impex-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: #fff;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    mix-blend-mode: difference;
+    transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, opacity 0.2s ease;
+    will-change: transform;
+}
+
+.impex-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0;
+    mix-blend-mode: difference;
+    transition: width 0.3s ease, height 0.3s ease, margin 0.3s ease, opacity 0.2s ease, border-color 0.2s ease;
+    will-change: transform;
+}
+
+.impex-cursor.is-visible,
+.impex-cursor-ring.is-visible {
+    opacity: 1;
+}
+
+.impex-cursor.is-hover {
+    width: 0;
+    height: 0;
+    margin: 0;
+    opacity: 0;
+}
+
+.impex-cursor-ring.is-hover {
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-color: rgba(255, 255, 255, 1);
+}
+
+
+@media (hover: none), (pointer: coarse) {
+    .impex-cursor,
+    .impex-cursor-ring {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .impex-cursor,
+    .impex-cursor-ring {
+        display: none !important;
+    }
+}
+
+/* Active nav */
+.nav-link--active {
+    opacity: 1 !important;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+}
+
+.hide-on-contact {
+    display: none !important;
+}
+
+/* Services dropdown (desktop / lg+) */
+.nav-services__menu {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: auto;
+    right: 0;
+    transform: translateY(6px);
+    min-width: 11.5rem;
+    max-width: min(16rem, calc(100vw - 2rem));
+    padding: 0.75rem 0;
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    border-radius: 0.75rem;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 70;
+}
+
+.nav-services:hover .nav-services__menu,
+.nav-services:focus-within .nav-services__menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.nav-services__item {
+    display: block;
+    padding: 0.55rem 1rem;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #d1d5db;
+    white-space: nowrap;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-services__item:hover,
+.nav-services__item.nav-link--active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Breadcrumbs */
+.site-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+.site-breadcrumb a {
+    color: #9ca3af;
+    transition: color 0.2s ease;
+}
+
+.site-breadcrumb a:hover {
+    color: #e5e7eb;
+}
+
+.site-breadcrumb [aria-current="page"] {
+    color: #fff;
+}
+
+/* Channel partner logos */
+.partner-logo {
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}

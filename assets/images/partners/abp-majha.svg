@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320" role="img" aria-label="ABP Majha">
+  <!-- Current ABP Majha lockup: red arrow + abp + .>> -->
+  <g fill="#E31C23">
+    <path d="M100 18 L178 118 H128 L100 86 L72 118 H22 Z"/>
+    <text x="100" y="188" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1">abp</text>
+    <text x="100" y="268" text-anchor="middle" font-family="Noto Sans Devanagari, Mangal, Arial Unicode MS, sans-serif" font-size="54" font-weight="700">.>></text>
+  </g>
+</svg>
