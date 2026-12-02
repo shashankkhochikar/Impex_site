@@ -37,6 +37,42 @@ body.mobile-menu-open {
     padding-bottom: 1.25rem;
 }
 
+/* Frosted chip behind header logo only (footer stays unwrapped) */
+.site-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.75rem;
+    border: none;
+    background:
+        radial-gradient(
+            120% 140% at 50% 50%,
+            rgba(255, 255, 255, 0.12) 0%,
+            rgba(255, 255, 255, 0.05) 45%,
+            rgba(255, 255, 255, 0) 78%
+        );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: site-logo-fade-in 0.7s ease-out both;
+}
+
+@keyframes site-logo-fade-in {
+    from {
+        opacity: 0;
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-logo-wrap {
+        animation: none;
+    }
+}
+
 /* Mobile / tablet menu panel */
 .site-mobile-menu {
     top: var(--header-offset);
@@ -267,4 +303,136 @@ body.mobile-menu-open {
 /* Channel partner logos */
 .partner-logo {
     filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+/* ---- Language toggle (EN / मराठी) ---- */
+html.i18n-pending body {
+    visibility: hidden;
+}
+
+.lang-toggle {
+    --lt-track: #f3ebd4;
+    --lt-inactive: #8a8474;
+    --lt-active-bg: #0a0a0a;
+    --lt-active-fg: #ffffff;
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    min-width: 9.75rem;
+    height: 2.15rem;
+    padding: 3px;
+    border: none;
+    border-radius: 9999px;
+    background: var(--lt-track);
+    cursor: pointer;
+    flex-shrink: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.lang-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.lang-toggle__thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    border-radius: 9999px;
+    background: var(--lt-active-bg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.lang-toggle[data-active="mr"] .lang-toggle__thumb,
+.lang-toggle__thumb[data-lang="mr"] {
+    transform: translateX(100%);
+}
+
+.lang-toggle__option {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.65rem;
+    border: none;
+    background: transparent;
+    color: var(--lt-inactive);
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.lang-toggle__option.is-active {
+    color: var(--lt-active-fg);
+}
+
+.lang-toggle__option[data-lang-option="mr"] {
+    font-family: "Noto Sans Devanagari", "Montserrat", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Marathi typography: Devanagari + no forced uppercase tracking */
+html.lang-mr body,
+html[data-lang="mr"] body {
+    font-family: "Noto Sans Devanagari", "Montserrat", sans-serif;
+}
+
+html.lang-mr .uppercase,
+html[data-lang="mr"] .uppercase {
+    text-transform: none;
+    letter-spacing: 0.02em;
+}
+
+html.lang-mr .tracking-widest,
+html.lang-mr .tracking-wider,
+html.lang-mr .tracking-tight,
+html[data-lang="mr"] .tracking-widest,
+html[data-lang="mr"] .tracking-wider,
+html[data-lang="mr"] .tracking-tight {
+    letter-spacing: 0.02em;
+}
+
+html.lang-mr .site-breadcrumb,
+html.lang-mr .nav-services__item,
+html[data-lang="mr"] .site-breadcrumb,
+html[data-lang="mr"] .nav-services__item {
+    text-transform: none;
+    letter-spacing: 0.04em;
+}
+
+@media (max-width: 380px) {
+    .lang-toggle {
+        min-width: 8.25rem;
+        height: 1.95rem;
+    }
+
+    .lang-toggle__option {
+        font-size: 0.62rem;
+        padding: 0 0.4rem;
+    }
 }

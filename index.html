@@ -1,22 +1,35 @@
 <!doctype html>
 <html lang="en">
   <head>
+
+    <script>
+      (function () {
+        try {
+          var lang = localStorage.getItem("impex-lang");
+          if (lang !== "en" && lang !== "mr") lang = "en";
+          document.documentElement.lang = lang;
+          document.documentElement.setAttribute("data-lang", lang);
+          document.documentElement.classList.add(lang === "mr" ? "lang-mr" : "lang-en");
+          if (lang === "mr") document.documentElement.classList.add("i18n-pending");
+        } catch (e) {}
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Impex Multiservices - TV, Digital &amp; Brand Solutions</title>
+    <title data-i18n="meta.index">Impex Multiservices - TV, Digital &amp; Brand Solutions</title>
     <link rel="icon" href="data:," />
     <link rel="shortcut icon" href="./assets/images/company/favicon-impex.jpg" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
       @theme {
-        --font-sans: "Montserrat", sans-serif;
+        --font-sans: "Montserrat", "Noto Sans Devanagari", sans-serif;
         --color-brand-dark: #0a0a0a;
         --color-brand-light: #ffffff;
         --color-brand-gray: #1a1a1a;
@@ -30,12 +43,14 @@
   <body
     class="bg-brand-dark text-brand-light font-sans antialiased overflow-x-hidden selection:bg-brand-light selection:text-brand-dark"
   >
+    <div id="i18n-live" class="sr-only" aria-live="polite"></div>
+
     <!-- Navbar -->
     <header
       class="fixed top-0 left-0 w-full z-50 px-6 py-3 flex flex-nowrap justify-between items-center gap-4 site-header"
     >
       <a href="index.html" class="text-lg font-semibold uppercase tracking-widest flex items-center gap-2 z-[60]">
-          <img src="assets/images/company/impex-logo.png" alt="Impex Multiservices" class="h-10 md:h-12 w-auto object-contain" />
+          <span class="site-logo-wrap"><img src="assets/images/company/impex-logo.png" alt="Impex Multiservices" class="h-10 md:h-12 w-auto object-contain"  data-i18n-alt="alt.impexMultiservices" /></span>
         </a>
       <nav
         class="hidden lg:flex items-center gap-8 text-[10px] font-semibold uppercase tracking-widest"
@@ -43,40 +58,42 @@
         <a
           href="index.html"
           class="flex gap-2 items-center hover:opacity-50 transition-opacity"
-          ><span>Home</span></a
+          ><span data-i18n="nav.home">Home</span></a
         >
         <a
           href="portfolio.html"
           class="flex gap-2 items-center hover:opacity-50 transition-opacity"
-          ><span>Portfolio</span
-          ></a
+          ><span data-i18n="nav.portfolio">Portfolio</span></a
         >
         <a
           href="about.html"
           class="flex gap-2 items-center hover:opacity-50 transition-opacity"
-          ><span>About</span></a
+          ><span data-i18n="nav.about">About</span></a
         >
         <a
           href="services.html"
           class="flex gap-2 items-center hover:opacity-50 transition-opacity"
-          ><span>Services</span
-          ></a
+          ><span data-i18n="nav.services">Services</span></a
         >
         <a
           href="contact.html"
           class="flex gap-2 items-center hover:opacity-50 transition-opacity"
-          ><span>Contact</span
-          ></a
+          ><span data-i18n="nav.contact">Contact</span></a
         >
       </nav>
       <div class="flex items-center gap-4 z-[60]">
+
+        <div class="lang-toggle" data-lang-toggle role="group" aria-label="Language" tabindex="0">
+          <span class="lang-toggle__thumb" data-lang="en" aria-hidden="true"></span>
+          <button type="button" class="lang-toggle__option is-active" data-lang-option="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-toggle__option" data-lang-option="mr" aria-pressed="false">मराठी</button>
+        </div>
         <a
           href="contact.html"
           class="hidden lg:flex items-center gap-3 bg-brand-light text-brand-dark px-6 py-2.5 rounded-full hover:bg-gray-200 transition-colors"
         >
           <span class="text-[10px] font-semibold uppercase tracking-wider"
-            >Contact</span
-          >
+             data-i18n="nav.contact">Contact</span>
         </a>
         <button
           id="mobile-menu-btn"
@@ -100,28 +117,23 @@
         <a
           href="index.html"
           class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1"
-          >Home</a
-        >
+           data-i18n="nav.home">Home</a>
         <a
           href="portfolio.html"
           class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1"
-          >Portfolio</a
-        >
+           data-i18n="nav.portfolio">Portfolio</a>
         <a
           href="about.html"
           class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1"
-          >About</a
-        >
+           data-i18n="nav.about">About</a>
         <a
           href="services.html"
           class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1"
-          >Services</a
-        >
+           data-i18n="nav.services">Services</a>
         <a
           href="contact.html"
           class="text-[10px] font-semibold uppercase tracking-widest text-brand-dark bg-brand-light px-6 py-2.5 rounded-full hover:bg-gray-300 transition-colors mt-2"
-          >Contact</a
-        >
+           data-i18n="nav.contact">Contact</a>
       </div>
 
     <!-- Main Content -->
@@ -139,7 +151,7 @@
               src="assets/images/impex/hero-tv-reach.jpg"
               alt="TV broadcast control room"
               class="w-full h-full object-cover parallax-bg"
-            />
+             data-i18n-alt="alt.tvBroadcastControlRoom" />
           </div>
 
           <div
@@ -147,12 +159,12 @@
           >
             <h1
               class="break-words text-4xl md:text-5xl lg:text-6xl font-medium uppercase tracking-tight leading-[1.1] text-reveal text-balance"
-            >
+             data-i18n="index.hero.title">
               Full-Service Media &amp; Marketing — TV, Digital, Branding, Print, Consulting &amp; Software
             </h1>
             <p
               class="mt-6 text-sm md:text-base text-gray-300 font-light tracking-widest uppercase fade-up"
-            >
+             data-i18n="index.hero.subtitle">
               Kolhapur partner for end-to-end campaigns—Maharashtra TV on ABP Majha, Saam TV, TV9 Marathi, and Zee Marathi, plus digital, identity, print, and strategy.
             </p>
 
@@ -161,8 +173,7 @@
               class="mt-12 flex items-center gap-4 border border-white/30 backdrop-blur-md px-8 py-3 rounded-full hover:bg-white hover:text-black transition-all duration-500 group fade-up"
             >
               <span class="font-semibold uppercase tracking-widest text-xs"
-                >View Services</span
-              >
+                 data-i18n="common.cta.viewServices">View Services</span>
               <div
                 class="w-1.5 h-1.5 bg-white rounded-full group-hover:bg-black transition-colors"
               ></div>
@@ -173,22 +184,22 @@
             class="absolute bottom-6 left-6 right-6 grid grid-cols-6 gap-2 items-end text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-gray-400 z-10 hidden md:grid fade-up"
           >
             <a href="tv-advertising.html" class="flex flex-col gap-1 hover:text-white transition-colors">
-              <span>01/</span><span>TV Ads</span>
+              <span data-i18n="common.heroStrip.tvAdsPrefix">01/</span><span data-i18n="common.heroStrip.tvAds">TV Ads</span>
             </a>
             <a href="digital-marketing.html" class="flex flex-col gap-1 hover:text-white transition-colors">
-              <span>Digital</span>
+              <span data-i18n="common.heroStrip.digital">Digital</span>
             </a>
             <a href="branding.html" class="flex flex-col gap-1 text-center hover:text-white transition-colors">
-              <span>Branding</span>
+              <span data-i18n="common.heroStrip.branding">Branding</span>
             </a>
             <a href="printing.html" class="flex flex-col gap-1 text-center hover:text-white transition-colors">
-              <span>Print</span>
+              <span data-i18n="common.heroStrip.print">Print</span>
             </a>
             <a href="consulting.html" class="flex flex-col gap-1 text-center hover:text-white transition-colors">
-              <span>Consulting</span>
+              <span data-i18n="common.heroStrip.consulting">Consulting</span>
             </a>
             <a href="software-development.html" class="flex flex-col gap-1 text-right hover:text-white transition-colors">
-              <span>Software</span><span>&copy; 2026</span>
+              <span data-i18n="common.heroStrip.software">Software</span><span data-i18n="common.copyrightYear">&copy; 2026</span>
             </a>
           </div>
         </section>
@@ -199,7 +210,7 @@
             <div
               class="flex justify-between items-start text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-16 fade-up"
             >
-              <span>(01)</span><span>(About Us)</span><span>&copy; 2026</span>
+              <span data-i18n="common.section01">(01)</span><span data-i18n="index.aboutSection.labelLeft">(About Us)</span><span data-i18n="common.copyrightYear">&copy; 2026</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
@@ -207,29 +218,29 @@
                 <div>
                   <h2
                     class="break-words text-2xl md:text-3xl lg:text-5xl font-medium leading-[1.3] tracking-tight text-reveal mb-1"
-                  >
+                   data-i18n="index.aboutSection.heading">
                     We are Impex Multiservices
                   </h2>
                   <p
                     class="text-[10px] font-semibold uppercase tracking-widest text-gray-500"
-                  >
+                   data-i18n="index.aboutSection.tagline">
                     Kolhapur full-service media &amp; marketing partner
                   </p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 fade-up gap-5">
                   <div>
-                    <p class="text-gray-400 text-md leading-relaxed font-light">
+                    <p class="text-gray-400 text-md leading-relaxed font-light" data-i18n="index.aboutSection.paragraph1">
                       Impex Multiservices is based in Kolhapur and helps businesses grow across TV, digital, branding, print, consulting, and software. Television remains a core strength—we plan and place ads, scrolls, aston bands, L-bands, and news branding on regional news—while the same team supports campaigns that need online reach, identity systems, production print, strategy, and digital products.
                     </p>
                   </div>
                   <div>
-                    <p class="text-gray-400 text-md leading-relaxed font-light">
+                    <p class="text-gray-400 text-md leading-relaxed font-light" data-i18n="index.aboutSection.paragraph2">
                       We work with leading Maharashtra news partners including ABP Majha, Saam TV, TV9 Marathi, and Zee Marathi for on-air proof, and coordinate creative and rollout for your other pillars in one place. From brief to delivery, we keep the process straightforward so local and regional brands can build visibility without juggling multiple vendors.
                     </p>
                   </div>
                 </div>
                 <a href="about.html" class="inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-widest border-b border-brand-border pb-1 hover:opacity-50 transition-opacity w-fit fade-up">
-                  <span>About Impex</span>
+                  <span data-i18n="common.cta.aboutImpex">About Impex</span>
                   <span aria-hidden="true">→</span>
                 </a>
               </div>
@@ -241,7 +252,7 @@
                   src="assets/images/impex/about-media-agency.jpg"
                   alt="Impex media planning desk"
                   class="absolute inset-0 w-full h-[120%] object-cover parallax-img top-[-10%] opacity-80"
-                />
+                 data-i18n-alt="alt.impexMediaPlanningDesk" />
               </div>
             </div>
           </div>
@@ -271,7 +282,7 @@
             <div
               class="flex justify-between items-start text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-16 fade-up"
             >
-              <span>(02)</span><span>(Services)</span><span>&copy; 2026</span>
+              <span data-i18n="common.section02">(02)</span><span data-i18n="index.servicesSection.label">(Services)</span><span data-i18n="common.copyrightYear">&copy; 2026</span>
             </div>
 
             <a
@@ -280,20 +291,20 @@
               data-img="assets/images/impex/format-video-ad.jpg"
             >
               <div class="flex gap-8 md:gap-16 items-center w-full md:w-1/2">
-                <span class="text-xs font-semibold text-gray-500">01</span>
+                <span class="text-xs font-semibold text-gray-500" data-i18n="common.step01">01</span>
                 <h3
                   class="break-words text-3xl md:text-4xl font-medium uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-500"
-                >
+                 data-i18n="index.servicesSection.items.tvAdvertising.title">
                   TV Advertising
                 </h3>
               </div>
               <div class="w-full md:w-1/2 flex flex-col gap-2">
-                <h4 class="text-xs font-semibold uppercase tracking-widest">
+                <h4 class="text-xs font-semibold uppercase tracking-widest" data-i18n="index.servicesSection.items.tvAdvertising.subtitle">
                   On-air reach
                 </h4>
                 <p
                   class="text-gray-400 text-sm leading-relaxed font-light max-w-sm"
-                >
+                 data-i18n="index.servicesSection.items.tvAdvertising.description">
                   Video spots, scrolls, bands, and news branding on Maharashtra partner channels.
                 </p>
               </div>
@@ -305,20 +316,20 @@
               data-img="assets/images/impex/about-media-agency.jpg"
             >
               <div class="flex gap-8 md:gap-16 items-center w-full md:w-1/2">
-                <span class="text-xs font-semibold text-gray-500">02</span>
+                <span class="text-xs font-semibold text-gray-500" data-i18n="common.step02">02</span>
                 <h3
                   class="break-words text-3xl md:text-4xl font-medium uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-500"
-                >
+                 data-i18n="index.servicesSection.items.digitalMarketing.title">
                   Digital Marketing
                 </h3>
               </div>
               <div class="w-full md:w-1/2 flex flex-col gap-2">
-                <h4 class="text-xs font-semibold uppercase tracking-widest">
+                <h4 class="text-xs font-semibold uppercase tracking-widest" data-i18n="index.servicesSection.items.digitalMarketing.subtitle">
                   Online campaigns
                 </h4>
                 <p
                   class="text-gray-400 text-sm leading-relaxed font-light max-w-sm"
-                >
+                 data-i18n="index.servicesSection.items.digitalMarketing.description">
                   Social, search, and performance campaigns aligned with your TV and brand goals.
                 </p>
               </div>
@@ -330,20 +341,20 @@
               data-img="assets/images/impex/process-on-air.jpg"
             >
               <div class="flex gap-8 md:gap-16 items-center w-full md:w-1/2">
-                <span class="text-xs font-semibold text-gray-500">03</span>
+                <span class="text-xs font-semibold text-gray-500" data-i18n="common.step03">03</span>
                 <h3
                   class="break-words text-3xl md:text-4xl font-medium uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-500"
-                >
+                 data-i18n="index.servicesSection.items.branding.title">
                   Branding
                 </h3>
               </div>
               <div class="w-full md:w-1/2 flex flex-col gap-2">
-                <h4 class="text-xs font-semibold uppercase tracking-widest">
+                <h4 class="text-xs font-semibold uppercase tracking-widest" data-i18n="index.servicesSection.items.branding.subtitle">
                   Identity &amp; on-air
                 </h4>
                 <p
                   class="text-gray-400 text-sm leading-relaxed font-light max-w-sm"
-                >
+                 data-i18n="index.servicesSection.items.branding.description">
                   Brand systems, visuals, and on-air identity that stay consistent across touchpoints.
                 </p>
               </div>
@@ -355,20 +366,20 @@
               data-img="assets/images/impex/partner-wall.jpg"
             >
               <div class="flex gap-8 md:gap-16 items-center w-full md:w-1/2">
-                <span class="text-xs font-semibold text-gray-500">04</span>
+                <span class="text-xs font-semibold text-gray-500" data-i18n="common.step04">04</span>
                 <h3
                   class="break-words text-3xl md:text-4xl font-medium uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-500"
-                >
+                 data-i18n="index.servicesSection.items.printing.title">
                   Printing
                 </h3>
               </div>
               <div class="w-full md:w-1/2 flex flex-col gap-2">
-                <h4 class="text-xs font-semibold uppercase tracking-widest">
+                <h4 class="text-xs font-semibold uppercase tracking-widest" data-i18n="index.servicesSection.items.printing.subtitle">
                   Print production
                 </h4>
                 <p
                   class="text-gray-400 text-sm leading-relaxed font-light max-w-sm"
-                >
+                 data-i18n="index.servicesSection.items.printing.description">
                   Brochures, flex, signage, and campaign print that matches your creative.
                 </p>
               </div>
@@ -380,20 +391,20 @@
               data-img="assets/images/impex/format-interview.jpg"
             >
               <div class="flex gap-8 md:gap-16 items-center w-full md:w-1/2">
-                <span class="text-xs font-semibold text-gray-500">05</span>
+                <span class="text-xs font-semibold text-gray-500" data-i18n="common.step05">05</span>
                 <h3
                   class="break-words text-3xl md:text-4xl font-medium uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-500"
-                >
+                 data-i18n="index.servicesSection.items.consulting.title">
                   Consulting
                 </h3>
               </div>
               <div class="w-full md:w-1/2 flex flex-col gap-2">
-                <h4 class="text-xs font-semibold uppercase tracking-widest">
+                <h4 class="text-xs font-semibold uppercase tracking-widest" data-i18n="index.servicesSection.items.consulting.subtitle">
                   Strategy &amp; media
                 </h4>
                 <p
                   class="text-gray-400 text-sm leading-relaxed font-light max-w-sm"
-                >
+                 data-i18n="index.servicesSection.items.consulting.description">
                   Campaign planning, media mix, and guidance before creative and placement begin.
                 </p>
               </div>
@@ -405,20 +416,20 @@
               data-img="assets/images/impex/about-media-agency.jpg"
             >
               <div class="flex gap-8 md:gap-16 items-center w-full md:w-1/2">
-                <span class="text-xs font-semibold text-gray-500">06</span>
+                <span class="text-xs font-semibold text-gray-500" data-i18n="common.step06">06</span>
                 <h3
                   class="break-words text-3xl md:text-4xl font-medium uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-500"
-                >
+                 data-i18n="index.servicesSection.items.software.title">
                   Software
                 </h3>
               </div>
               <div class="w-full md:w-1/2 flex flex-col gap-2">
-                <h4 class="text-xs font-semibold uppercase tracking-widest">
+                <h4 class="text-xs font-semibold uppercase tracking-widest" data-i18n="index.servicesSection.items.software.subtitle">
                   Web, AI &amp; apps
                 </h4>
                 <p
                   class="text-gray-400 text-sm leading-relaxed font-light max-w-sm"
-                >
+                 data-i18n="index.servicesSection.items.software.description">
                   Websites, AI tools, and mobile apps that support your brand and campaigns.
                 </p>
               </div>
@@ -428,8 +439,7 @@
               <a
                 href="services.html"
                 class="inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-widest border-b border-brand-border pb-1 hover:opacity-50 transition-opacity"
-                >See all services</a
-              >
+                 data-i18n="common.cta.seeAllServices">See all services</a>
             </div>
 
           </div>
@@ -448,14 +458,13 @@
             >
               <h2
                 class="break-words text-4xl lg:text-6xl font-medium tracking-tight"
-              >
+               data-i18n="index.portfolioSection.heading">
                 SELECTED WORKS
               </h2>
               <a
                 href="contact.html"
                 class="mt-6 border-b border-brand-dark pb-1 inline-block text-[10px] font-semibold uppercase tracking-widest hover:opacity-50 transition-opacity"
-                >Create With Us</a
-              >
+                 data-i18n="common.cta.createWithUs">Create With Us</a>
             </div>
 
             <div
@@ -478,10 +487,9 @@
                 <div
                   class="absolute bottom-6 left-6 right-6 flex justify-between text-[10px] font-semibold uppercase tracking-widest z-20 text-brand-dark mix-blend-color-burn"
                 >
-                  <span>(01)</span
-                  ><span class="text-center leading-relaxed"
+                  <span data-i18n="common.section01">(01)</span><span class="text-center leading-relaxed"
                     >Format Example<br />Video Ad</span
-                  ><span>&copy; 2026</span>
+                  ><span data-i18n="common.copyrightYear">&copy; 2026</span>
                 </div>
               </div>
 
@@ -501,10 +509,9 @@
                 <div
                   class="absolute bottom-6 left-6 right-6 flex justify-between text-[10px] font-semibold uppercase tracking-widest z-20 text-brand-dark mix-blend-color-burn"
                 >
-                  <span>(02)</span
-                  ><span class="text-center leading-relaxed"
+                  <span data-i18n="common.section02">(02)</span><span class="text-center leading-relaxed"
                     >Format Example<br />Aston Band</span
-                  ><span>&copy; 2026</span>
+                  ><span data-i18n="common.copyrightYear">&copy; 2026</span>
                 </div>
               </div>
 
@@ -524,10 +531,9 @@
                 <div
                   class="absolute bottom-6 left-6 right-6 flex justify-between text-[10px] font-semibold uppercase tracking-widest z-20 text-brand-dark mix-blend-color-burn"
                 >
-                  <span>(03)</span
-                  ><span class="text-center leading-relaxed"
+                  <span data-i18n="common.section03">(03)</span><span class="text-center leading-relaxed"
                     >Format Example<br />L Band</span
-                  ><span>&copy; 2026</span>
+                  ><span data-i18n="common.copyrightYear">&copy; 2026</span>
                 </div>
               </div>
             </div>
@@ -545,8 +551,7 @@
                 />
                 <span
                   class="text-[10px] font-semibold uppercase tracking-widest"
-                  >See all Portfolio</span
-                >
+                   data-i18n="common.cta.seeAllPortfolio">See all Portfolio</span>
               </a>
             </div>
           </div>
@@ -560,32 +565,32 @@
             <div
               class="flex justify-between items-start text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-16 fade-up"
             >
-              <span>(04)</span><span>(Pricing)</span><span>&copy; 2026</span>
+              <span data-i18n="common.section04">(04)</span><span data-i18n="common.pricing.pricingSection">(Pricing)</span><span data-i18n="common.copyrightYear">&copy; 2026</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         
                         <!-- Package 1 -->
                         <div class="flex flex-col p-8 border border-brand-border rounded-xl bg-brand-gray/20 hover:bg-brand-gray/50 transition-colors fade-up group">
-                            <h3 class="break-words text-xl font-medium tracking-tight">TV Advertising</h3>
-                            <p class="text-gray-400 text-xs mt-2">Spots, scrolls, bands, and news branding on partner Maharashtra channels.</p>
+                            <h3 class="break-words text-xl font-medium tracking-tight" data-i18n="index.pricingSection.packages.tvAdvertising.title">TV Advertising</h3>
+                            <p class="text-gray-400 text-xs mt-2" data-i18n="index.pricingSection.packages.tvAdvertising.description">Spots, scrolls, bands, and news branding on partner Maharashtra channels.</p>
                             
                             <div class="flex flex-col gap-2 my-8 text-sm font-light">
                                 <div class="flex justify-between border-b border-brand-border/50 pb-2">
-                                    <span class="text-gray-500">Scope</span>
-                                    <span>On-air formats</span>
+                                    <span class="text-gray-500" data-i18n="common.pricing.scope">Scope</span>
+                                    <span data-i18n="index.pricingSection.packages.tvAdvertising.scopeValue">On-air formats</span>
                                 </div>
                                 <div class="flex justify-between border-b border-brand-border/50 pb-2">
-                                    <span class="text-gray-500">Pricing</span>
-                                    <span>By slot &amp; channel</span>
+                                    <span class="text-gray-500" data-i18n="common.pricing.pricing">Pricing</span>
+                                    <span data-i18n="index.pricingSection.packages.tvAdvertising.pricingValue">By slot &amp; channel</span>
                                 </div>
                             </div>
 
                             <div class="mt-auto flex flex-col gap-6">
                                 <div class="flex items-end gap-1">
-                                    <span class="text-2xl font-semibold tracking-tight uppercase">Contact for rates</span>
+                                    <span class="text-2xl font-semibold tracking-tight uppercase" data-i18n="common.pricing.contactForRates">Contact for rates</span>
                                 </div>
-                                <a href="contact.html" class="w-full py-4 text-center border border-brand-border rounded-full text-[10px] font-semibold uppercase tracking-widest hover:bg-brand-light hover:text-brand-dark transition-colors">
+                                <a href="contact.html" class="w-full py-4 text-center border border-brand-border rounded-full text-[10px] font-semibold uppercase tracking-widest hover:bg-brand-light hover:text-brand-dark transition-colors" data-i18n="common.getAQuote">
                                     Get a Quote
                                 </a>
                             </div>
@@ -593,25 +598,25 @@
 
                         <!-- Package 2 -->
                         <div class="flex flex-col p-8 border border-brand-border rounded-xl bg-brand-gray/20 hover:bg-brand-gray/50 transition-colors fade-up group">
-                            <h3 class="break-words text-xl font-medium tracking-tight">Digital Marketing</h3>
-                            <p class="text-gray-400 text-xs mt-2">Social, search, and campaign support alongside your offline media.</p>
+                            <h3 class="break-words text-xl font-medium tracking-tight" data-i18n="index.pricingSection.packages.digitalMarketing.title">Digital Marketing</h3>
+                            <p class="text-gray-400 text-xs mt-2" data-i18n="index.pricingSection.packages.digitalMarketing.description">Social, search, and campaign support alongside your offline media.</p>
                             
                             <div class="flex flex-col gap-2 my-8 text-sm font-light">
                                 <div class="flex justify-between border-b border-brand-border/50 pb-2">
-                                    <span class="text-gray-500">Scope</span>
-                                    <span>Campaign-led</span>
+                                    <span class="text-gray-500" data-i18n="common.pricing.scope">Scope</span>
+                                    <span data-i18n="index.pricingSection.packages.digitalMarketing.scopeValue">Campaign-led</span>
                                 </div>
                                 <div class="flex justify-between border-b border-brand-border/50 pb-2">
-                                    <span class="text-gray-500">Pricing</span>
-                                    <span>By plan</span>
+                                    <span class="text-gray-500" data-i18n="common.pricing.pricing">Pricing</span>
+                                    <span data-i18n="index.pricingSection.packages.digitalMarketing.pricingValue">By plan</span>
                                 </div>
                             </div>
 
                             <div class="mt-auto flex flex-col gap-6">
                                 <div class="flex items-end gap-1">
-                                    <span class="text-2xl font-semibold tracking-tight uppercase">Contact for rates</span>
+                                    <span class="text-2xl font-semibold tracking-tight uppercase" data-i18n="common.pricing.contactForRates">Contact for rates</span>
                                 </div>
-                                <a href="contact.html" class="w-full py-4 text-center border border-brand-border rounded-full text-[10px] font-semibold uppercase tracking-widest hover:bg-brand-light hover:text-brand-dark transition-colors">
+                                <a href="contact.html" class="w-full py-4 text-center border border-brand-border rounded-full text-[10px] font-semibold uppercase tracking-widest hover:bg-brand-light hover:text-brand-dark transition-colors" data-i18n="common.getAQuote">
                                     Get a Quote
                                 </a>
                             </div>
@@ -619,25 +624,25 @@
 
                         <!-- Package 3 -->
                         <div class="flex flex-col p-8 border border-brand-border rounded-xl bg-brand-gray/20 hover:bg-brand-gray/50 transition-colors fade-up group">
-                            <h3 class="break-words text-xl font-medium tracking-tight">Branding &amp; Print</h3>
-                            <p class="text-gray-400 text-xs mt-2">Identity, design assets, and print production for campaigns and retail.</p>
+                            <h3 class="break-words text-xl font-medium tracking-tight" data-i18n="index.pricingSection.packages.brandingPrint.title">Branding &amp; Print</h3>
+                            <p class="text-gray-400 text-xs mt-2" data-i18n="index.pricingSection.packages.brandingPrint.description">Identity, design assets, and print production for campaigns and retail.</p>
                             
                             <div class="flex flex-col gap-2 my-8 text-sm font-light">
                                 <div class="flex justify-between border-b border-brand-border/50 pb-2">
-                                    <span class="text-gray-500">Scope</span>
-                                    <span>Brand &amp; print</span>
+                                    <span class="text-gray-500" data-i18n="common.pricing.scope">Scope</span>
+                                    <span data-i18n="index.pricingSection.packages.brandingPrint.scopeValue">Brand &amp; print</span>
                                 </div>
                                 <div class="flex justify-between border-b border-brand-border/50 pb-2">
-                                    <span class="text-gray-500">Pricing</span>
-                                    <span>By deliverable</span>
+                                    <span class="text-gray-500" data-i18n="common.pricing.pricing">Pricing</span>
+                                    <span data-i18n="index.pricingSection.packages.brandingPrint.pricingValue">By deliverable</span>
                                 </div>
                             </div>
 
                             <div class="mt-auto flex flex-col gap-6">
                                 <div class="flex items-end gap-1">
-                                    <span class="text-2xl font-semibold tracking-tight uppercase">Contact for rates</span>
+                                    <span class="text-2xl font-semibold tracking-tight uppercase" data-i18n="common.pricing.contactForRates">Contact for rates</span>
                                 </div>
-                                <a href="contact.html" class="w-full py-4 text-center border border-brand-border rounded-full text-[10px] font-semibold uppercase tracking-widest hover:bg-brand-light hover:text-brand-dark transition-colors">
+                                <a href="contact.html" class="w-full py-4 text-center border border-brand-border rounded-full text-[10px] font-semibold uppercase tracking-widest hover:bg-brand-light hover:text-brand-dark transition-colors" data-i18n="common.getAQuote">
                                     Get a Quote
                                 </a>
                             </div>
@@ -645,25 +650,25 @@
 
                         <!-- Package 4 -->
                         <div class="flex flex-col p-8 border border-brand-border rounded-xl bg-brand-gray/20 hover:bg-brand-gray/50 transition-colors fade-up group">
-                            <h3 class="break-words text-xl font-medium tracking-tight">Consulting</h3>
-                            <p class="text-gray-400 text-xs mt-2">Media strategy, mix planning, and campaign consulting before rollout.</p>
+                            <h3 class="break-words text-xl font-medium tracking-tight" data-i18n="index.pricingSection.packages.consulting.title">Consulting</h3>
+                            <p class="text-gray-400 text-xs mt-2" data-i18n="index.pricingSection.packages.consulting.description">Media strategy, mix planning, and campaign consulting before rollout.</p>
                             
                             <div class="flex flex-col gap-2 my-8 text-sm font-light">
                                 <div class="flex justify-between border-b border-brand-border/50 pb-2">
-                                    <span class="text-gray-500">Scope</span>
-                                    <span>Strategy</span>
+                                    <span class="text-gray-500" data-i18n="common.pricing.scope">Scope</span>
+                                    <span data-i18n="index.pricingSection.packages.consulting.scopeValue">Strategy</span>
                                 </div>
                                 <div class="flex justify-between border-b border-brand-border/50 pb-2">
-                                    <span class="text-gray-500">Pricing</span>
-                                    <span>Custom plan</span>
+                                    <span class="text-gray-500" data-i18n="common.pricing.pricing">Pricing</span>
+                                    <span data-i18n="index.pricingSection.packages.consulting.pricingValue">Custom plan</span>
                                 </div>
                             </div>
 
                             <div class="mt-auto flex flex-col gap-6">
                                 <div class="flex items-end gap-1">
-                                    <span class="text-2xl font-semibold tracking-tight uppercase">Contact for rates</span>
+                                    <span class="text-2xl font-semibold tracking-tight uppercase" data-i18n="common.pricing.contactForRates">Contact for rates</span>
                                 </div>
-                                <a href="contact.html" class="w-full py-4 text-center border border-brand-border rounded-full text-[10px] font-semibold uppercase tracking-widest hover:bg-brand-light hover:text-brand-dark transition-colors">
+                                <a href="contact.html" class="w-full py-4 text-center border border-brand-border rounded-full text-[10px] font-semibold uppercase tracking-widest hover:bg-brand-light hover:text-brand-dark transition-colors" data-i18n="common.getAQuote">
                                     Get a Quote
                                 </a>
                             </div>
@@ -671,26 +676,26 @@
 
                         <!-- Package 5 -->
                         <div class="flex flex-col p-8 border border-brand-border rounded-xl bg-brand-gray/20 hover:bg-brand-gray/50 transition-colors fade-up group md:col-span-2 lg:col-span-1">
-                            <h3 class="break-words text-xl font-medium tracking-tight">Software Development</h3>
-                            <p class="text-gray-400 text-xs mt-2">Websites, AI tools, and mobile apps for sales and operations.</p>
+                            <h3 class="break-words text-xl font-medium tracking-tight" data-i18n="index.pricingSection.packages.softwareDevelopment.title">Software Development</h3>
+                            <p class="text-gray-400 text-xs mt-2" data-i18n="index.pricingSection.packages.softwareDevelopment.description">Websites, AI tools, and mobile apps for sales and operations.</p>
                             
                             <div class="flex flex-col gap-2 my-8 text-sm font-light">
                                 <div class="flex justify-between border-b border-brand-border/50 pb-2">
-                                    <span class="text-gray-500">Scope</span>
-                                    <span>Product build</span>
+                                    <span class="text-gray-500" data-i18n="common.pricing.scope">Scope</span>
+                                    <span data-i18n="index.pricingSection.packages.softwareDevelopment.scopeValue">Product build</span>
                                 </div>
                                 <div class="flex justify-between border-b border-brand-border/50 pb-2">
-                                    <span class="text-gray-500">Pricing</span>
-                                    <span>By feature set</span>
+                                    <span class="text-gray-500" data-i18n="common.pricing.pricing">Pricing</span>
+                                    <span data-i18n="index.pricingSection.packages.softwareDevelopment.pricingValue">By feature set</span>
                                 </div>
                             </div>
 
                             <div class="mt-auto flex flex-col gap-6">
                                 <div class="flex items-end gap-1">
-                                    <span class="text-2xl font-semibold tracking-tight uppercase">Contact for rates</span>
+                                    <span class="text-2xl font-semibold tracking-tight uppercase" data-i18n="common.pricing.contactForRates">Contact for rates</span>
                                 </div>
-                                <a href="software-development.html" class="w-full py-3 text-center text-[10px] font-semibold uppercase tracking-widest text-gray-400 hover:text-white transition-colors">View scope</a>
-                                <a href="contact.html" class="w-full py-4 text-center border border-brand-border rounded-full text-[10px] font-semibold uppercase tracking-widest hover:bg-brand-light hover:text-brand-dark transition-colors">
+                                <a href="software-development.html" class="w-full py-3 text-center text-[10px] font-semibold uppercase tracking-widest text-gray-400 hover:text-white transition-colors" data-i18n="common.viewScope">View scope</a>
+                                <a href="contact.html" class="w-full py-4 text-center border border-brand-border rounded-full text-[10px] font-semibold uppercase tracking-widest hover:bg-brand-light hover:text-brand-dark transition-colors" data-i18n="common.getAQuote">
                                     Get a Quote
                                 </a>
                             </div>
@@ -713,14 +718,13 @@
           <!-- Left: Logo & Talk -->
           <div class="flex flex-col gap-8 md:w-1/2 lg:w-1/3">
             <a href="index.html" class="text-2xl font-bold uppercase tracking-widest flex items-center gap-3">
-          <img src="assets/images/company/impex-logo.png" alt="Impex Multiservices" class="h-14 md:h-16 w-auto object-contain" />
+          <img src="assets/images/company/impex-logo.png" alt="Impex Multiservices" class="h-14 md:h-16 w-auto object-contain"  data-i18n-alt="alt.impexMultiservices" />
         </a>
 
             <div class="flex flex-col gap-2">
               <span
                 class="text-[10px] font-semibold uppercase tracking-widest text-gray-500"
-                >Want to talk to us?</span
-              >
+                 data-i18n="footer.wantToTalk">Want to talk to us?</span>
               <a
                 href="mailto:info@impexservices.co.in"
                 class="site-footer-email text-xl sm:text-2xl md:text-3xl font-medium hover:underline underline-offset-8 transition-all"
@@ -729,8 +733,8 @@
             </div>
           
               <div class="flex flex-col gap-2 pt-2">
-                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Visit Us</span>
-                <a href="https://www.google.com/maps/search/?api=1&query=1813+A+Ward+Shiv+Shakti+Apt+Nivrutti+Chowk+Kolhapur+Maharashtra+416012" target="_blank" class="text-sm md:text-base font-medium hover:underline underline-offset-4 transition-all">1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012</a>
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.visitUs">Visit Us</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=1813+A+Ward+Shiv+Shakti+Apt+Nivrutti+Chowk+Kolhapur+Maharashtra+416012" target="_blank" class="text-sm md:text-base font-medium hover:underline underline-offset-4 transition-all" data-i18n="footer.address">1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012</a>
               </div>
             </div>
 
@@ -742,45 +746,38 @@
             <div class="flex flex-col gap-6">
               <span
                 class="text-[10px] font-semibold uppercase tracking-widest text-gray-500"
-                >Menu</span
-              >
+                 data-i18n="footer.menu">Menu</span>
               <nav class="flex flex-col gap-3 text-sm font-medium">
                 <a href="index.html" class="hover:opacity-50 transition-opacity"
-                  >Home</a
-                >
+                   data-i18n="nav.home">Home</a>
                 <a
                   href="portfolio.html"
                   class="hover:opacity-50 transition-opacity"
-                  >Portfolio</a
-                >
+                   data-i18n="nav.portfolio">Portfolio</a>
                 <a href="about.html" class="hover:opacity-50 transition-opacity"
-                  >About</a
-                >
+                   data-i18n="nav.about">About</a>
                 <a
                   href="services.html"
                   class="hover:opacity-50 transition-opacity"
-                  >Services</a
-                >
+                   data-i18n="nav.services">Services</a>
                 <a
                   href="contact.html"
                   class="hover:opacity-50 transition-opacity"
-                  >Contact</a
-                >
+                   data-i18n="nav.contact">Contact</a>
               </nav>
             </div>
 
             <div class="flex flex-col gap-6">
               <span
                 class="text-[10px] font-semibold uppercase tracking-widest text-gray-500"
-                >Services</span
-              >
+                 data-i18n="footer.servicesHeading">Services</span>
               <nav class="flex flex-col gap-3 text-sm font-medium">
-                <a href="tv-advertising.html" class="hover:opacity-50 transition-opacity">TV Advertising</a>
-                <a href="digital-marketing.html" class="hover:opacity-50 transition-opacity">Digital Marketing</a>
-                <a href="branding.html" class="hover:opacity-50 transition-opacity">Branding</a>
-                <a href="printing.html" class="hover:opacity-50 transition-opacity">Printing</a>
-                <a href="consulting.html" class="hover:opacity-50 transition-opacity">Consulting</a>
-                            <a href="software-development.html" class="hover:opacity-50 transition-opacity">Software Development</a>
+                <a href="tv-advertising.html" class="hover:opacity-50 transition-opacity" data-i18n="services.tvAdvertising">TV Advertising</a>
+                <a href="digital-marketing.html" class="hover:opacity-50 transition-opacity" data-i18n="services.digitalMarketing">Digital Marketing</a>
+                <a href="branding.html" class="hover:opacity-50 transition-opacity" data-i18n="services.branding">Branding</a>
+                <a href="printing.html" class="hover:opacity-50 transition-opacity" data-i18n="services.printing">Printing</a>
+                <a href="consulting.html" class="hover:opacity-50 transition-opacity" data-i18n="services.consulting">Consulting</a>
+                            <a href="software-development.html" class="hover:opacity-50 transition-opacity" data-i18n="services.softwareDevelopment">Software Development</a>
               </nav>
             </div>
 
@@ -788,8 +785,7 @@
             <div class="flex flex-col gap-6">
               <span
                 class="text-[10px] font-semibold uppercase tracking-widest text-gray-500"
-                >Contact</span
-              >
+                 data-i18n="footer.contactHeading">Contact</span>
 
               <!-- Mobile: Row of icons. Desktop: Column of icon+text -->
               <div class="flex flex-col gap-4 md:gap-3">
@@ -799,7 +795,7 @@
                   rel="noopener noreferrer"
                   aria-label="Website"
                   class="flex items-center gap-3 hover:opacity-50 transition-all group"
-                >
+                 data-i18n-aria="aria.website">
                   <span
                     class="w-8 h-8 flex items-center justify-center border border-brand-dark/20 rounded-full group-hover:bg-brand-dark group-hover:text-brand-light transition-all"
                   >
@@ -817,13 +813,13 @@
                       />
                     </svg>
                   </span>
-                  <span class="text-sm font-medium">impexservices.co.in</span>
+                  <span class="text-sm font-medium" data-i18n="footer.websiteShort">impexservices.co.in</span>
                 </a>
                 <a
                   href="mailto:info@impexservices.co.in"
                   aria-label="Email"
                   class="flex items-center gap-3 hover:opacity-50 transition-all group"
-                >
+                 data-i18n-aria="aria.email">
                   <span
                     class="w-8 h-8 flex items-center justify-center border border-brand-dark/20 rounded-full group-hover:bg-brand-dark group-hover:text-brand-light transition-all"
                   >
@@ -841,13 +837,13 @@
                       />
                     </svg>
                   </span>
-                  <span class="text-sm font-medium">info@impexservices.co.in</span>
+                  <span class="text-sm font-medium" data-i18n="footer.email">info@impexservices.co.in</span>
                 </a>
                 <a
                   href="tel:+919822912267"
                   aria-label="Phone"
                   class="flex items-center gap-3 hover:opacity-50 transition-all group"
-                >
+                 data-i18n-aria="aria.phone">
                   <span
                     class="w-8 h-8 flex items-center justify-center border border-brand-dark/20 rounded-full group-hover:bg-brand-dark group-hover:text-brand-light transition-all"
                   >
@@ -865,7 +861,7 @@
                       />
                     </svg>
                   </span>
-                  <span class="text-sm font-medium">+91 98229 12267</span>
+                  <span class="text-sm font-medium" data-i18n="footer.phone">+91 98229 12267</span>
                 </a>
  
               </div>
@@ -878,7 +874,7 @@
           class="flex flex-col-reverse md:flex-row justify-between items-center text-center md:text-left gap-4 text-[10px] uppercase tracking-widest text-brand-dark w-full"
         >
           <p>
-            &copy; 2026 <strong>Impex Multiservices</strong> All Rights Reserved.
+            &copy; 2026 <strong data-i18n="alt.impexMultiservices">Impex Multiservices</strong> All Rights Reserved.
           </p>
           <a
             href="tel:+919822912267"
@@ -892,6 +888,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
+    <script src="assets/js/i18n.js"></script>
     <script src="assets/js/script.js"></script>
     <script src="assets/js/index.js"></script>
   </body>

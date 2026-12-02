@@ -1,19 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+    <script>
+      (function () {
+        try {
+          var lang = localStorage.getItem("impex-lang");
+          if (lang !== "en" && lang !== "mr") lang = "en";
+          document.documentElement.lang = lang;
+          document.documentElement.setAttribute("data-lang", lang);
+          document.documentElement.classList.add(lang === "mr" ? "lang-mr" : "lang-en");
+          if (lang === "mr") document.documentElement.classList.add("i18n-pending");
+        } catch (e) {}
+      })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impex Multiservices - Contact</title>
+    <title data-i18n="meta.contact">Impex Multiservices - Contact</title>
     <link rel="icon" href="data:,">
     <link rel="shortcut icon" href="./assets/images/company/favicon-impex.jpg" type="image/x-icon">   
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
         @theme {
-            --font-sans: "Montserrat", sans-serif;
+            --font-sans: "Montserrat", "Noto Sans Devanagari", sans-serif;
             --color-brand-dark: #0a0a0a;
             --color-brand-light: #ffffff;
             --color-brand-gray: #1a1a1a;
@@ -24,22 +37,30 @@
     <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body class="bg-brand-dark text-brand-light font-sans antialiased overflow-x-hidden selection:bg-brand-light selection:text-brand-dark">
+    <div id="i18n-live" class="sr-only" aria-live="polite"></div>
+
 
     <!-- Navbar -->
     <header class="fixed top-0 left-0 w-full z-50 px-6 py-3 flex flex-nowrap justify-between items-center gap-4 site-header">
         <a href="index.html" class="text-lg font-semibold uppercase tracking-widest flex items-center gap-2 z-[60]">
-          <img src="assets/images/company/impex-logo.png" alt="Impex Multiservices" class="h-10 md:h-12 w-auto object-contain" />
+          <span class="site-logo-wrap"><img src="assets/images/company/impex-logo.png" alt="Impex Multiservices" class="h-10 md:h-12 w-auto object-contain"  data-i18n-alt="alt.impexMultiservices" /></span>
         </a>
         <nav class="hidden lg:flex items-center gap-8 text-[10px] font-semibold uppercase tracking-widest">
-            <a href="index.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span>Home</span></a>
-            <a href="portfolio.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span>Portfolio</span></a>
-            <a href="about.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span>About</span></a>
-            <a href="services.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span>Services</span></a>
-            <a href="contact.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span>Contact</span></a>
+            <a href="index.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span data-i18n="nav.home">Home</span></a>
+            <a href="portfolio.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span data-i18n="nav.portfolio">Portfolio</span></a>
+            <a href="about.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span data-i18n="nav.about">About</span></a>
+            <a href="services.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span data-i18n="nav.services">Services</span></a>
+            <a href="contact.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span data-i18n="nav.contact">Contact</span></a>
         </nav>
         <div class="flex items-center gap-4 z-[60]">
+
+        <div class="lang-toggle" data-lang-toggle role="group" aria-label="Language" tabindex="0">
+          <span class="lang-toggle__thumb" data-lang="en" aria-hidden="true"></span>
+          <button type="button" class="lang-toggle__option is-active" data-lang-option="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-toggle__option" data-lang-option="mr" aria-pressed="false">मराठी</button>
+        </div>
             <a href="contact.html" class="hidden lg:flex items-center gap-3 bg-brand-light text-brand-dark px-6 py-2.5 rounded-full hover:bg-gray-200 transition-colors">
-                <span class="text-[10px] font-semibold uppercase tracking-wider">Contact</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider" data-i18n="nav.contact">Contact</span>
             </a>
             <button id="mobile-menu-btn" class="lg:hidden flex flex-col justify-center items-center gap-[6px] w-10 h-10 z-[60] focus:outline-none">
                 <span class="w-6 h-[1px] bg-brand-light transition-all duration-300"></span>
@@ -51,11 +72,11 @@
     </header>
     <!-- Mobile Dropdown Menu -->
         <div id="mobile-menu-overlay" class="site-mobile-menu fixed right-6 bg-[#121212] border border-[#2a2a2a] rounded-2xl flex flex-col items-center gap-5 py-6 px-2 opacity-0 pointer-events-none transition-all duration-300 z-50 shadow-2xl translate-y-[-10px]">
-            <a href="index.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1">Home</a>
-            <a href="portfolio.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1">Portfolio</a>
-            <a href="about.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1">About</a>
-            <a href="services.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1">Services</a>
-            <a href="contact.html" class="text-[10px] font-semibold uppercase tracking-widest text-brand-dark bg-brand-light px-6 py-2.5 rounded-full hover:bg-gray-300 transition-colors mt-2">Contact</a>
+            <a href="index.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1" data-i18n="nav.home">Home</a>
+            <a href="portfolio.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1" data-i18n="nav.portfolio">Portfolio</a>
+            <a href="about.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1" data-i18n="nav.about">About</a>
+            <a href="services.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1" data-i18n="nav.services">Services</a>
+            <a href="contact.html" class="text-[10px] font-semibold uppercase tracking-widest text-brand-dark bg-brand-light px-6 py-2.5 rounded-full hover:bg-gray-300 transition-colors mt-2" data-i18n="nav.contact">Contact</a>
         </div>
 
     <!-- Main Content -->
@@ -68,33 +89,33 @@
                     
                     <!-- Left: Heading -->
                     <div class="lg:w-1/2 flex flex-col gap-12">
-                        <nav class="site-breadcrumb fade-up" aria-label="Breadcrumb">
-                            <a href="index.html">Home</a>
+                        <nav class="site-breadcrumb fade-up" aria-label="Breadcrumb" data-i18n-aria="aria.breadcrumb">
+                            <a href="index.html" data-i18n="nav.home">Home</a>
                             <span aria-hidden="true">/</span>
-                            <span aria-current="page">Contact</span>
+                            <span aria-current="page" data-i18n="contact.breadcrumbCurrent">Contact</span>
                         </nav>
                         <div class="flex gap-4 text-[10px] font-semibold uppercase tracking-widest text-gray-500 fade-up">
-                            <span>(04)</span><span>(Contact)</span>
+                            <span data-i18n="common.section04">(04)</span><span data-i18n="contact.sectionLabel">(Contact)</span>
                         </div>
-                        <h1 class="break-words text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.1] text-reveal">
+                        <h1 class="break-words text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.1] text-reveal" data-i18n="contact.heading">
                             Get In Touch
                         </h1>
-                        <p class="text-gray-400 font-light text-lg md:text-xl leading-relaxed max-w-md fade-up">
+                        <p class="text-gray-400 font-light text-lg md:text-xl leading-relaxed max-w-md fade-up" data-i18n="contact.intro">
                             Tell us what you need — TV advertising, digital marketing, branding, printing, consulting, software development, or a combination — and we’ll confirm scope, timing, and next steps.
                         </p>
                         
                         <div class="mt-8 flex flex-col gap-6 fade-up">
                             <div class="flex flex-col gap-2">
-                                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Email Us</span>
-                                <a href="mailto:info@impexservices.co.in" class="text-xl font-medium hover:text-gray-300 transition-colors">info@impexservices.co.in</a>
+                                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.emailUs">Email Us</span>
+                                <a href="mailto:info@impexservices.co.in" class="text-xl font-medium hover:text-gray-300 transition-colors" data-i18n="footer.email">info@impexservices.co.in</a>
                             </div>
                             <div class="flex flex-col gap-2">
-                                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Call Us</span>
-                                <a href="tel:+919822912267" class="text-xl font-medium hover:text-gray-300 transition-colors">+91 98229 12267</a>
+                                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.callUs">Call Us</span>
+                                <a href="tel:+919822912267" class="text-xl font-medium hover:text-gray-300 transition-colors" data-i18n="footer.phone">+91 98229 12267</a>
                             </div>
                             <div class="flex flex-col gap-2">
-                                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Visit Us</span>
-                                <a href="https://www.google.com/maps/search/?api=1&query=1813+A+Ward+Shiv+Shakti+Apt+Nivrutti+Chowk+Kolhapur+Maharashtra+416012" target="_blank" rel="noopener noreferrer" class="text-base md:text-lg font-medium leading-relaxed hover:text-gray-300 transition-colors">1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012</a>
+                                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.visitUs">Visit Us</span>
+                                <a href="https://www.google.com/maps/search/?api=1&query=1813+A+Ward+Shiv+Shakti+Apt+Nivrutti+Chowk+Kolhapur+Maharashtra+416012" target="_blank" rel="noopener noreferrer" class="text-base md:text-lg font-medium leading-relaxed hover:text-gray-300 transition-colors" data-i18n="contact.location.addressRepeat">1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012</a>
                             </div>
                         </div>
                     </div>
@@ -105,24 +126,24 @@
                             <div class="flex flex-col md:flex-row gap-8">
                                 <div class="flex flex-col gap-2 flex-1 relative group">
                                     <input type="text" id="firstName" placeholder=" " class="peer w-full bg-transparent border-b border-brand-border py-4 focus:outline-none focus:border-brand-light text-brand-light transition-colors" required>
-                                    <label for="firstName" class="absolute left-0 top-4 text-gray-500 text-sm uppercase tracking-widest font-semibold transition-all peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-light peer-not-placeholder-shown:-top-4 peer-not-placeholder-shown:text-[10px] peer-not-placeholder-shown:text-brand-light">First Name *</label>
+                                    <label for="firstName" class="absolute left-0 top-4 text-gray-500 text-sm uppercase tracking-widest font-semibold transition-all peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-light peer-not-placeholder-shown:-top-4 peer-not-placeholder-shown:text-[10px] peer-not-placeholder-shown:text-brand-light" data-i18n="contact.form.firstName">First Name *</label>
                                 </div>
                                 <div class="flex flex-col gap-2 flex-1 relative group">
                                     <input type="text" id="lastName" placeholder=" " class="peer w-full bg-transparent border-b border-brand-border py-4 focus:outline-none focus:border-brand-light text-brand-light transition-colors" required>
-                                    <label for="lastName" class="absolute left-0 top-4 text-gray-500 text-sm uppercase tracking-widest font-semibold transition-all peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-light peer-not-placeholder-shown:-top-4 peer-not-placeholder-shown:text-[10px] peer-not-placeholder-shown:text-brand-light">Last Name *</label>
+                                    <label for="lastName" class="absolute left-0 top-4 text-gray-500 text-sm uppercase tracking-widest font-semibold transition-all peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-light peer-not-placeholder-shown:-top-4 peer-not-placeholder-shown:text-[10px] peer-not-placeholder-shown:text-brand-light" data-i18n="contact.form.lastName">Last Name *</label>
                                 </div>
                             </div>
 
                             <div class="flex flex-col gap-2 relative mt-4">
                                 <select id="category" class="w-full bg-transparent border-b border-brand-border py-4 focus:outline-none focus:border-brand-light text-brand-light appearance-none rounded-none cursor-pointer">
-                                    <option value="" disabled selected hidden>Select a Category</option>
-                                    <option value="tv-advertising" class="bg-brand-dark">TV Advertising</option>
-                                    <option value="digital-marketing" class="bg-brand-dark">Digital Marketing</option>
-                                    <option value="branding" class="bg-brand-dark">Branding</option>
-                                    <option value="printing" class="bg-brand-dark">Printing</option>
-                                    <option value="consulting" class="bg-brand-dark">Consulting</option>
-                                    <option value="software-development" class="bg-brand-dark">Software Development</option>
-                                    <option value="other" class="bg-brand-dark">Other</option>
+                                    <option value="" disabled selected hidden data-i18n="contact.form.selectCategory">Select a Category</option>
+                                    <option value="tv-advertising" class="bg-brand-dark" data-i18n="contact.form.categoryTvAdvertising">TV Advertising</option>
+                                    <option value="digital-marketing" class="bg-brand-dark" data-i18n="contact.form.categoryDigitalMarketing">Digital Marketing</option>
+                                    <option value="branding" class="bg-brand-dark" data-i18n="contact.form.categoryBranding">Branding</option>
+                                    <option value="printing" class="bg-brand-dark" data-i18n="contact.form.categoryPrinting">Printing</option>
+                                    <option value="consulting" class="bg-brand-dark" data-i18n="contact.form.categoryConsulting">Consulting</option>
+                                    <option value="software-development" class="bg-brand-dark" data-i18n="contact.form.categorySoftwareDevelopment">Software Development</option>
+                                    <option value="other" class="bg-brand-dark" data-i18n="contact.form.categoryOther">Other</option>
                                 </select>
                                 <div class="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none">
                                     <svg class="w-4 h-4 text-brand-light" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -131,12 +152,12 @@
 
                             <div class="flex flex-col gap-2 relative mt-4">
                                 <input type="email" id="email" placeholder=" " class="peer w-full bg-transparent border-b border-brand-border py-4 focus:outline-none focus:border-brand-light text-brand-light transition-colors" required>
-                                <label for="email" class="absolute left-0 top-4 text-gray-500 text-sm uppercase tracking-widest font-semibold transition-all peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-light peer-not-placeholder-shown:-top-4 peer-not-placeholder-shown:text-[10px] peer-not-placeholder-shown:text-brand-light">Email Address *</label>
+                                <label for="email" class="absolute left-0 top-4 text-gray-500 text-sm uppercase tracking-widest font-semibold transition-all peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-light peer-not-placeholder-shown:-top-4 peer-not-placeholder-shown:text-[10px] peer-not-placeholder-shown:text-brand-light" data-i18n="contact.form.emailAddress">Email Address *</label>
                             </div>
 
                             <div class="flex flex-col gap-2 relative mt-4">
                                 <textarea id="message" rows="4" placeholder=" " class="peer w-full bg-transparent border-b border-brand-border py-4 focus:outline-none focus:border-brand-light text-brand-light transition-colors resize-none" required></textarea>
-                                <label for="message" class="absolute left-0 top-4 text-gray-500 text-sm uppercase tracking-widest font-semibold transition-all peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-light peer-not-placeholder-shown:-top-4 peer-not-placeholder-shown:text-[10px] peer-not-placeholder-shown:text-brand-light">Your Message *</label>
+                                <label for="message" class="absolute left-0 top-4 text-gray-500 text-sm uppercase tracking-widest font-semibold transition-all peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-light peer-not-placeholder-shown:-top-4 peer-not-placeholder-shown:text-[10px] peer-not-placeholder-shown:text-brand-light" data-i18n="contact.form.yourMessage">Your Message *</label>
                             </div>
 
                             <button type="submit" class="mt-8 bg-brand-light text-brand-dark font-semibold uppercase tracking-widest text-[10px] px-8 py-5 rounded-full hover:bg-gray-300 transition-colors self-start inline-flex items-center gap-4 group">
@@ -153,13 +174,13 @@
             <section class="w-full px-6 py-16 md:py-20 bg-brand-light text-brand-dark border-b border-brand-dark/20">
                 <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-8 fade-up">
                     <div class="flex flex-col gap-4 max-w-xl">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Partnerships</span>
-                        <h2 class="break-words text-2xl md:text-3xl font-medium tracking-tight">Want to partner?</h2>
-                        <p class="text-gray-600 font-light leading-relaxed">
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="contact.partnerships.label">Partnerships</span>
+                        <h2 class="break-words text-2xl md:text-3xl font-medium tracking-tight" data-i18n="contact.partnerships.heading">Want to partner?</h2>
+                        <p class="text-gray-600 font-light leading-relaxed" data-i18n="contact.partnerships.body">
                             Broadcasters, agencies, and brands — email us to discuss packages, channel placements, and recurring campaigns.
                         </p>
                     </div>
-                    <a href="mailto:info@impexservices.co.in?subject=Partnership%20Inquiry" class="text-[10px] font-semibold uppercase tracking-widest bg-brand-dark text-brand-light px-8 py-4 rounded-full hover:opacity-90 transition-opacity whitespace-nowrap self-start md:self-center">
+                    <a href="mailto:info@impexservices.co.in?subject=Partnership%20Inquiry" class="text-[10px] font-semibold uppercase tracking-widest bg-brand-dark text-brand-light px-8 py-4 rounded-full hover:opacity-90 transition-opacity whitespace-nowrap self-start md:self-center" data-i18n="common.cta.getInTouch">
                         Get in touch
                     </a>
                 </div>
@@ -170,13 +191,13 @@
                 <div class="max-w-7xl mx-auto flex flex-col gap-10">
                     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 fade-up">
                         <div class="flex flex-col gap-4 max-w-xl">
-                            <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Visit us</span>
-                            <h2 class="break-words text-2xl md:text-3xl font-medium tracking-tight">Our office in Kolhapur</h2>
-                            <p class="text-gray-400 font-light leading-relaxed">
+                            <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.visitUs">Visit us</span>
+                            <h2 class="break-words text-2xl md:text-3xl font-medium tracking-tight" data-i18n="contact.location.heading">Our office in Kolhapur</h2>
+                            <p class="text-gray-400 font-light leading-relaxed" data-i18n="contact.location.addressRepeat">
                                 1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012
                             </p>
                         </div>
-                        <a href="https://www.google.com/maps/search/?api=1&amp;query=1813+A+Ward+Shiv+Shakti+Apt+Nivrutti+Chowk+Kolhapur+Maharashtra+416012" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold uppercase tracking-widest border border-brand-border px-6 py-3 rounded-full hover:bg-brand-light hover:text-brand-dark transition-colors self-start md:self-auto whitespace-nowrap">
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=1813+A+Ward+Shiv+Shakti+Apt+Nivrutti+Chowk+Kolhapur+Maharashtra+416012" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold uppercase tracking-widest border border-brand-border px-6 py-3 rounded-full hover:bg-brand-light hover:text-brand-dark transition-colors self-start md:self-auto whitespace-nowrap" data-i18n="common.cta.openInGoogleMaps">
                             Open in Google Maps
                         </a>
                     </div>
@@ -197,7 +218,7 @@
             <section class="w-full px-6 py-20 md:py-32 bg-brand-dark">
                 <div class="max-w-4xl mx-auto">
                     <div class="flex justify-between items-start text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-16 fade-up">
-                        <span>(01)</span><span>(Frequently Asked Questions)</span><span>&copy; 2026</span>
+                        <span data-i18n="common.section01">(01)</span><span data-i18n="contact.faq.sectionLabel">(Frequently Asked Questions)</span><span data-i18n="common.copyrightYear">&copy; 2026</span>
                     </div>
 
                     <div class="flex flex-col gap-2">
@@ -206,7 +227,7 @@
                                 What does Impex Multiservices handle end to end?
                                 <span class="text-3xl font-light group-open:rotate-45 transition-transform duration-300">+</span>
                             </summary>
-                            <p class="mt-6 text-gray-400 text-sm leading-relaxed font-light pr-12">
+                            <p class="mt-6 text-gray-400 text-sm leading-relaxed font-light pr-12" data-i18n="contact.faq.q1.answer">
                                 We support TV advertising (spots, scrolls, bands, news branding, interview episodes), digital marketing, branding, printing, consulting, and software development (websites, AI, mobile apps) — from strategy and creative through placement, production, and delivery. Share your pillar and timeline and we’ll outline what we handle in-house versus what needs channel or vendor coordination.
                             </p>
                         </details>
@@ -215,7 +236,7 @@
                                 Which channels and formats do you support?
                                 <span class="text-3xl font-light group-open:rotate-45 transition-transform duration-300">+</span>
                             </summary>
-                            <p class="mt-6 text-gray-400 text-sm leading-relaxed font-light pr-12">
+                            <p class="mt-6 text-gray-400 text-sm leading-relaxed font-light pr-12" data-i18n="contact.faq.q2.answer">
                                 For TV we work with Maharashtra news partners including ABP Majha, Saam TV, TV9 Marathi, and Zee Marathi. Digital, brand, print, and consulting engagements are scoped per project. TV formats and slots vary by channel — we’ll match options to your goals when you reach out.
                             </p>
                         </details>
@@ -224,7 +245,7 @@
                                 How do I book a slot or start a project?
                                 <span class="text-3xl font-light group-open:rotate-45 transition-transform duration-300">+</span>
                             </summary>
-                            <p class="mt-6 text-gray-400 text-sm leading-relaxed font-light pr-12">
+                            <p class="mt-6 text-gray-400 text-sm leading-relaxed font-light pr-12" data-i18n="contact.faq.q3.answer">
                                 Submit the contact form or email info@impexservices.co.in with your category, air dates, duration, and any brand guidelines. We confirm availability, share a brief scope and quote, and begin production after your approval and any required advance — call +91 98229 12267 if you need to move quickly.
                             </p>
                         </details>
@@ -233,7 +254,7 @@
                                 What lead time should I plan for?
                                 <span class="text-3xl font-light group-open:rotate-45 transition-transform duration-300">+</span>
                             </summary>
-                            <p class="mt-6 text-gray-400 text-sm leading-relaxed font-light pr-12">
+                            <p class="mt-6 text-gray-400 text-sm leading-relaxed font-light pr-12" data-i18n="contact.faq.q4.answer">
                                 Lead time depends on pillar and scope. Simple TV scroll or band updates may go live within a few days; new video spots, digital campaigns, brand packages, or print runs typically need one to three weeks. Mention your launch or on-air date when you reach out so we can plan accordingly.
                             </p>
                         </details>
@@ -254,17 +275,17 @@
                 <!-- Left: Logo & Talk -->
                 <div class="flex flex-col gap-8 md:w-1/2 lg:w-1/3">
                     <a href="index.html" class="text-2xl font-bold uppercase tracking-widest flex items-center gap-3">
-          <img src="assets/images/company/impex-logo.png" alt="Impex Multiservices" class="h-14 md:h-16 w-auto object-contain" />
+          <img src="assets/images/company/impex-logo.png" alt="Impex Multiservices" class="h-14 md:h-16 w-auto object-contain"  data-i18n-alt="alt.impexMultiservices" />
         </a>
                     
                     <div class="flex flex-col gap-2">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Want to talk to us?</span>
-                        <a href="mailto:info@impexservices.co.in" class="site-footer-email text-xl sm:text-2xl md:text-3xl font-medium hover:underline underline-offset-8 transition-all">info@impexservices.co.in</a>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.wantToTalk">Want to talk to us?</span>
+                        <a href="mailto:info@impexservices.co.in" class="site-footer-email text-xl sm:text-2xl md:text-3xl font-medium hover:underline underline-offset-8 transition-all" data-i18n="footer.email">info@impexservices.co.in</a>
                     </div>
                 
               <div class="flex flex-col gap-2 pt-2">
-                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Visit Us</span>
-                <a href="https://www.google.com/maps/search/?api=1&query=1813+A+Ward+Shiv+Shakti+Apt+Nivrutti+Chowk+Kolhapur+Maharashtra+416012" target="_blank" class="text-sm md:text-base font-medium hover:underline underline-offset-4 transition-all">1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012</a>
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.visitUs">Visit Us</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=1813+A+Ward+Shiv+Shakti+Apt+Nivrutti+Chowk+Kolhapur+Maharashtra+416012" target="_blank" class="text-sm md:text-base font-medium hover:underline underline-offset-4 transition-all" data-i18n="contact.location.addressRepeat">1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012</a>
               </div>
             </div>
 
@@ -273,52 +294,52 @@
                     
                     <!-- Menu -->
                     <div class="flex flex-col gap-6">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Menu</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.menu">Menu</span>
                         <nav class="flex flex-col gap-3 text-sm font-medium">
-                            <a href="index.html" class="hover:opacity-50 transition-opacity">Home</a>
-                            <a href="portfolio.html" class="hover:opacity-50 transition-opacity">Portfolio</a>
-                            <a href="about.html" class="hover:opacity-50 transition-opacity">About</a>
-                            <a href="services.html" class="hover:opacity-50 transition-opacity">Services</a>
-                            <a href="contact.html" class="hover:opacity-50 transition-opacity">Contact</a>
+                            <a href="index.html" class="hover:opacity-50 transition-opacity" data-i18n="nav.home">Home</a>
+                            <a href="portfolio.html" class="hover:opacity-50 transition-opacity" data-i18n="nav.portfolio">Portfolio</a>
+                            <a href="about.html" class="hover:opacity-50 transition-opacity" data-i18n="nav.about">About</a>
+                            <a href="services.html" class="hover:opacity-50 transition-opacity" data-i18n="nav.services">Services</a>
+                            <a href="contact.html" class="hover:opacity-50 transition-opacity" data-i18n="nav.contact">Contact</a>
                         </nav>
                     </div>
 
                     <div class="flex flex-col gap-6">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Services</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.servicesHeading">Services</span>
                         <nav class="flex flex-col gap-3 text-sm font-medium">
-                            <a href="tv-advertising.html" class="hover:opacity-50 transition-opacity">TV Advertising</a>
-                            <a href="digital-marketing.html" class="hover:opacity-50 transition-opacity">Digital Marketing</a>
-                            <a href="branding.html" class="hover:opacity-50 transition-opacity">Branding</a>
-                            <a href="printing.html" class="hover:opacity-50 transition-opacity">Printing</a>
-                            <a href="consulting.html" class="hover:opacity-50 transition-opacity">Consulting</a>
-                            <a href="software-development.html" class="hover:opacity-50 transition-opacity">Software Development</a>
+                            <a href="tv-advertising.html" class="hover:opacity-50 transition-opacity" data-i18n="services.tvAdvertising">TV Advertising</a>
+                            <a href="digital-marketing.html" class="hover:opacity-50 transition-opacity" data-i18n="services.digitalMarketing">Digital Marketing</a>
+                            <a href="branding.html" class="hover:opacity-50 transition-opacity" data-i18n="services.branding">Branding</a>
+                            <a href="printing.html" class="hover:opacity-50 transition-opacity" data-i18n="services.printing">Printing</a>
+                            <a href="consulting.html" class="hover:opacity-50 transition-opacity" data-i18n="services.consulting">Consulting</a>
+                            <a href="software-development.html" class="hover:opacity-50 transition-opacity" data-i18n="services.softwareDevelopment">Software Development</a>
                         </nav>
                     </div>
 
 
                     <!-- Social -->
                     <div class="flex flex-col gap-6">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Contact</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.contactHeading">Contact</span>
                         
                         <!-- Mobile: Row of icons. Desktop: Column of icon+text -->
                         <div class="flex flex-col gap-4 md:gap-3">
-                            <a href="https://www.impexservices.co.in" target="_blank" rel="noopener noreferrer" aria-label="Website" class="flex items-center gap-3 hover:opacity-50 transition-all group">
+                            <a href="https://www.impexservices.co.in" target="_blank" rel="noopener noreferrer" aria-label="Website" class="flex items-center gap-3 hover:opacity-50 transition-all group" data-i18n-aria="aria.website">
                                 <span class="w-8 h-8 flex items-center justify-center border border-brand-dark/20 rounded-full group-hover:bg-brand-dark group-hover:text-brand-light transition-all">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                                 </span>
-                                <span class="text-sm font-medium">impexservices.co.in</span>
+                                <span class="text-sm font-medium" data-i18n="footer.websiteShort">impexservices.co.in</span>
                             </a>
-                            <a href="mailto:info@impexservices.co.in" aria-label="Email" class="flex items-center gap-3 hover:opacity-50 transition-all group">
+                            <a href="mailto:info@impexservices.co.in" aria-label="Email" class="flex items-center gap-3 hover:opacity-50 transition-all group" data-i18n-aria="aria.email">
                                 <span class="w-8 h-8 flex items-center justify-center border border-brand-dark/20 rounded-full group-hover:bg-brand-dark group-hover:text-brand-light transition-all">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                                 </span>
-                                <span class="text-sm font-medium">Email us</span>
+                                <span class="text-sm font-medium" data-i18n="footer.emailUs">Email us</span>
                             </a>
-                            <a href="tel:+919822912267" aria-label="Phone" class="flex items-center gap-3 hover:opacity-50 transition-all group">
+                            <a href="tel:+919822912267" aria-label="Phone" class="flex items-center gap-3 hover:opacity-50 transition-all group" data-i18n-aria="aria.phone">
                                 <span class="w-8 h-8 flex items-center justify-center border border-brand-dark/20 rounded-full group-hover:bg-brand-dark group-hover:text-brand-light transition-all">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                 </span>
-                                <span class="text-sm font-medium">Call us</span>
+                                <span class="text-sm font-medium" data-i18n="footer.callUs">Call us</span>
                             </a>
                         </div>
                     </div>
@@ -327,8 +348,8 @@
 
             <!-- Bottom Section -->
             <div class="flex flex-col-reverse md:flex-row justify-between items-center text-center md:text-left gap-4 text-[10px] uppercase tracking-widest text-brand-dark w-full">
-                <p>&copy; 2026 <strong>Impex Multiservices</strong> All Rights Reserved.</p>
-                <a href="tel:+919822912267" class="font-semibold text-brand-dark hover:opacity-50 transition-opacity text-xs md:text-sm">+91 98229 12267</a>
+                <p>&copy; 2026 <strong data-i18n="alt.impexMultiservices">Impex Multiservices</strong> All Rights Reserved.</p>
+                <a href="tel:+919822912267" class="font-semibold text-brand-dark hover:opacity-50 transition-opacity text-xs md:text-sm" data-i18n="footer.phone">+91 98229 12267</a>
             </div>
             
         </div>
@@ -336,6 +357,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/i18n.js"></script>
     <script src="assets/js/script.js"></script>
     <script src="assets/js/contact.js"></script>
 </body>

@@ -1,0 +1,915 @@
+{
+  "nav": {
+    "home": "Home",
+    "portfolio": "Portfolio",
+    "about": "About",
+    "services": "Services",
+    "contact": "Contact",
+    "allServices": "All Services"
+  },
+  "services": {
+    "tvAdvertising": "TV Advertising",
+    "digitalMarketing": "Digital Marketing",
+    "branding": "Branding",
+    "printing": "Printing",
+    "consulting": "Consulting",
+    "softwareDevelopment": "Software Development",
+    "softwareShort": "Software"
+  },
+  "footer": {
+    "wantToTalk": "Want to talk to us?",
+    "visitUs": "Visit Us",
+    "menu": "Menu",
+    "servicesHeading": "Services",
+    "contactHeading": "Contact",
+    "email": "info@impexservices.co.in",
+    "websiteShort": "impexservices.co.in",
+    "websiteWww": "www.impexservices.co.in",
+    "phone": "+91 98229 12267",
+    "address": "1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012",
+    "emailUs": "Email us",
+    "callUs": "Call us",
+    "copyrightIndex": "© 2026 Impex Multiservices All Rights Reserved.",
+    "copyrightAbout": "Copyright © 2026 Impex Multiservices All Rights Reserved.",
+    "companyName": "Impex Multiservices"
+  },
+  "aria": {
+    "breadcrumb": "Breadcrumb",
+    "website": "Website",
+    "email": "Email",
+    "phone": "Phone",
+    "abpMajha": "ABP Majha",
+    "saamTv": "Saam TV",
+    "tv9Marathi": "TV9 Marathi",
+    "zeeMarathi": "Zee Marathi"
+  },
+  "common": {
+    "breadcrumbSeparator": "/",
+    "servicePrefix": "Service · ",
+    "explore": "Explore",
+    "exploreArrow": "Explore →",
+    "seeFormatExamples": "See format examples",
+    "getAQuote": "Get a Quote",
+    "viewScope": "View scope",
+    "viewPortfolio": "View portfolio",
+    "customQuote": "Custom quote",
+    "customQuoteCardTitle": "Custom quote",
+    "customQuoteBody": "Share your goals and timeline—we’ll recommend scope and next steps without a fixed price list online.",
+    "whatShapesYourQuote": "What shapes your quote",
+    "offerings": "Offerings",
+    "process": "Process",
+    "formats": "Formats",
+    "channelPartners": "Channel partners",
+    "partnersAbpMajha": "ABP Majha",
+    "partnersSaamTv": "Saam TV",
+    "partnersTv9Marathi": "TV9 Marathi",
+    "partnersZeeMarathi": "Zee Marathi",
+    "copyrightYear": "© 2026",
+    "section01": "(01)",
+    "section02": "(02)",
+    "section03": "(03)",
+    "section04": "(04)",
+    "step01": "01",
+    "step02": "02",
+    "step03": "03",
+    "step04": "04",
+    "step05": "05",
+    "step06": "06",
+    "step07": "07",
+    "step001": "001",
+    "step002": "002",
+    "step003": "003",
+    "whatsIncluded": "What's included",
+    "emDash": "—",
+    "cta": {
+      "viewServices": "View Services",
+      "aboutImpex": "About Impex",
+      "seeAllServices": "See all services",
+      "createWithUs": "Create With Us",
+      "seeAllPortfolio": "See all Portfolio",
+      "contactImpex": "Contact Impex",
+      "submitRequest": "Submit Request",
+      "getInTouch": "Get in touch",
+      "openInGoogleMaps": "Open in Google Maps",
+      "allServicesLink": "All services",
+      "backToServices": "Back to services"
+    },
+    "pricing": {
+      "pricingSection": "(Pricing)",
+      "ratesSection": "(Rates)",
+      "scope": "Scope",
+      "pricing": "Pricing",
+      "onAirFormats": "On-air formats",
+      "bySlotAndChannel": "By slot & channel",
+      "campaignLed": "Campaign-led",
+      "byPlan": "By plan",
+      "brandAndPrint": "Brand & print",
+      "byDeliverable": "By deliverable",
+      "strategy": "Strategy",
+      "customPlan": "Custom plan",
+      "productBuild": "Product build",
+      "byFeatureSet": "By feature set",
+      "contactForRates": "Contact for rates"
+    },
+    "heroStrip": {
+      "tvAdsPrefix": "01/",
+      "tvAds": "TV Ads",
+      "digital": "Digital",
+      "branding": "Branding",
+      "print": "Print",
+      "consulting": "Consulting",
+      "software": "Software"
+    }
+  },
+  "meta": {
+    "index": "Impex Multiservices - TV, Digital & Brand Solutions",
+    "about": "Impex Multiservices - About Us",
+    "contact": "Impex Multiservices - Contact",
+    "services": "Impex Multiservices - Services",
+    "portfolio": "Impex Multiservices - Portfolio",
+    "tvAdvertising": "Impex Multiservices - TV Advertising",
+    "branding": "Impex Multiservices - Branding",
+    "digitalMarketing": "Impex Multiservices - Digital Marketing",
+    "printing": "Impex Multiservices - Printing",
+    "consulting": "Impex Multiservices - Consulting",
+    "softwareDevelopment": "Impex Multiservices - Website, AI & Mobile App Development",
+    "softwareDevelopmentDescription": "Impex software development: business websites, practical AI assistants, and mobile apps paired with TV, digital, and branding campaigns."
+  },
+  "alt": {
+    "impexMultiservices": "Impex Multiservices",
+    "tvBroadcastControlRoom": "TV broadcast control room",
+    "impexMediaPlanningDesk": "Impex media planning desk",
+    "partnerChannelsWall": "Partner channels news screen wall",
+    "briefToOnAirProcess": "Brief to on-air TV advertising process",
+    "impexFullServiceMedia": "Impex full-service media and marketing",
+    "tvAdvertising": "TV advertising",
+    "digitalMarketing": "Digital marketing",
+    "branding": "Branding",
+    "printing": "Printing",
+    "consulting": "Consulting",
+    "softwareDevelopment": "Software development",
+    "maharashtraTvReach": "Maharashtra TV advertising reach",
+    "videoAdFormat": "Video ad TV format example",
+    "scrollingAdFormat": "Scrolling ad on-air format example",
+    "astonBandFormat": "Aston band format example",
+    "lBandFormat": "L-band branding format example",
+    "breakingNewsBrandingFormat": "Breaking news branding format example",
+    "headlineNewsBrandingFormat": "Headline news branding format example",
+    "interviewEpisodeFormat": "Interview episode format example",
+    "scrollingAdMockup": "Scrolling Ad on-air branding mockup",
+    "astonBandMockup": "Aston band on-air branding mockup",
+    "videoAdMockup": "Video Ad TV commercial mockup",
+    "interviewEpisodeMockup": "Interview Episode studio mockup",
+    "brandIdentityWorkspace": "Brand identity design workspace",
+    "digitalMarketingDesk": "Digital marketing campaign planning desk",
+    "campaignPrintProduction": "Campaign print and flex production",
+    "mediaStrategyConsulting": "Media strategy consulting session",
+    "softwareProductsDevices": "Software products on laptop and phone",
+    "responsiveWebsite": "Responsive business website on desktop and tablet",
+    "aiAssistantDevices": "AI assistant and automation on devices",
+    "mobileAppBookings": "Mobile app for bookings and catalogs",
+    "softwareDeliveryTeam": "Impex team reviewing website wireframes and product build"
+  },
+  "iframe": {
+    "mapsTitle": "Impex Multiservices office location on Google Maps"
+  },
+  "index": {
+    "hero": {
+      "title": "Full-Service Media & Marketing — TV, Digital, Branding, Print, Consulting & Software",
+      "subtitle": "Kolhapur partner for end-to-end campaigns—Maharashtra TV on ABP Majha, Saam TV, TV9 Marathi, and Zee Marathi, plus digital, identity, print, and strategy."
+    },
+    "aboutSection": {
+      "labelLeft": "(About Us)",
+      "heading": "We are Impex Multiservices",
+      "tagline": "Kolhapur full-service media & marketing partner",
+      "paragraph1": "Impex Multiservices is based in Kolhapur and helps businesses grow across TV, digital, branding, print, consulting, and software. Television remains a core strength—we plan and place ads, scrolls, aston bands, L-bands, and news branding on regional news—while the same team supports campaigns that need online reach, identity systems, production print, strategy, and digital products.",
+      "paragraph2": "We work with leading Maharashtra news partners including ABP Majha, Saam TV, TV9 Marathi, and Zee Marathi for on-air proof, and coordinate creative and rollout for your other pillars in one place. From brief to delivery, we keep the process straightforward so local and regional brands can build visibility without juggling multiple vendors."
+    },
+    "servicesSection": {
+      "label": "(Services)",
+      "items": {
+        "tvAdvertising": {
+          "title": "TV Advertising",
+          "subtitle": "On-air reach",
+          "description": "Video spots, scrolls, bands, and news branding on Maharashtra partner channels."
+        },
+        "digitalMarketing": {
+          "title": "Digital Marketing",
+          "subtitle": "Online campaigns",
+          "description": "Social, search, and performance campaigns aligned with your TV and brand goals."
+        },
+        "branding": {
+          "title": "Branding",
+          "subtitle": "Identity & on-air",
+          "description": "Brand systems, visuals, and on-air identity that stay consistent across touchpoints."
+        },
+        "printing": {
+          "title": "Printing",
+          "subtitle": "Print production",
+          "description": "Brochures, flex, signage, and campaign print that matches your creative."
+        },
+        "consulting": {
+          "title": "Consulting",
+          "subtitle": "Strategy & media",
+          "description": "Campaign planning, media mix, and guidance before creative and placement begin."
+        },
+        "software": {
+          "title": "Software",
+          "subtitle": "Web, AI & apps",
+          "description": "Websites, AI tools, and mobile apps that support your brand and campaigns."
+        }
+      }
+    },
+    "portfolioSection": {
+      "heading": "SELECTED WORKS",
+      "cards": {
+        "videoAd": {
+          "line1": "Format Example",
+          "line2": "Video Ad"
+        },
+        "astonBand": {
+          "line1": "Format Example",
+          "line2": "Aston Band"
+        },
+        "lBand": {
+          "line1": "Format Example",
+          "line2": "L Band"
+        }
+      }
+    },
+    "pricingSection": {
+      "packages": {
+        "tvAdvertising": {
+          "title": "TV Advertising",
+          "description": "Spots, scrolls, bands, and news branding on partner Maharashtra channels.",
+          "scopeValue": "On-air formats",
+          "pricingValue": "By slot & channel"
+        },
+        "digitalMarketing": {
+          "title": "Digital Marketing",
+          "description": "Social, search, and campaign support alongside your offline media.",
+          "scopeValue": "Campaign-led",
+          "pricingValue": "By plan"
+        },
+        "brandingPrint": {
+          "title": "Branding & Print",
+          "description": "Identity, design assets, and print production for campaigns and retail.",
+          "scopeValue": "Brand & print",
+          "pricingValue": "By deliverable"
+        },
+        "consulting": {
+          "title": "Consulting",
+          "description": "Media strategy, mix planning, and campaign consulting before rollout.",
+          "scopeValue": "Strategy",
+          "pricingValue": "Custom plan"
+        },
+        "softwareDevelopment": {
+          "title": "Software Development",
+          "description": "Websites, AI tools, and mobile apps for sales and operations.",
+          "scopeValue": "Product build",
+          "pricingValue": "By feature set"
+        }
+      }
+    }
+  },
+  "about": {
+    "breadcrumbCurrent": "About",
+    "heroLabels": {
+      "weAreHere": "We Are Here",
+      "kolhapur": "(Kolhapur)",
+      "about": "About"
+    },
+    "heading": "Impex Multiservices",
+    "tagline": "Kolhapur — full-service media & marketing",
+    "paragraph1": "Impex Multiservices is a Kolhapur-based partner for TV advertising, digital marketing, branding, printing, consulting, and software development. Television remains a specialty—Marathi news and entertainment placements from spots to on-air branding—and we extend the same team to online campaigns, identity, print, strategy, and digital products.",
+    "paragraph2": "Our team works with you from the first brief through creative, media planning, and delivery across pillars. Whether you need Maharashtra TV reach, a digital layer, refreshed branding, campaign print, or consulting on your media mix, Impex keeps execution practical and partner-focused, rooted in Kolhapur.",
+    "process": {
+      "sectionLabel": "(How we work)",
+      "heading": "From brief to delivery & measurement — one path across TV, digital, brand, print, consulting, and software.",
+      "stepBrief": {
+        "title": "Brief",
+        "body": "We capture your goals, audience, budget, and timeline — and identify which pillars you need: TV, digital, branding, print, consulting, or a mix.",
+        "included1": "Campaign objectives & messaging",
+        "included2": "Pillar & format guidance",
+        "included3": "Timeline & success measures"
+      },
+      "stepStrategyCreative": {
+        "title": "Strategy & creative",
+        "body": "Consulting shapes media mix and priorities; creative covers brand identity, print-ready assets, and digital content — aligned before media goes live.",
+        "included1": "Strategy & consulting",
+        "included2": "Brand, print & digital creative",
+        "included3": "Asset handoff specs"
+      },
+      "stepMediaDelivery": {
+        "title": "Media, delivery & measurement",
+        "body": "We place TV on Maharashtra partner channels, run digital media where planned, fulfill print, and follow through — then review performance with you against the original brief.",
+        "included1": "TV & digital media execution",
+        "included2": "Print production & rollout",
+        "included3": "Delivery check-ins & learnings"
+      }
+    },
+    "capabilities": {
+      "sectionLabel": "(Capabilities)",
+      "tvAdvertising": {
+        "description": "Spots, scrolls, bands, and news branding on ABP Majha, Saam TV, TV9 Marathi, Zee Marathi, and related formats."
+      },
+      "digitalMarketing": {
+        "description": "Social, search, and campaign execution that complements TV and brand launches."
+      },
+      "branding": {
+        "description": "Identity, visuals, and on-air brand systems consistent across channels."
+      },
+      "printing": {
+        "description": "Brochures, flex, signage, and campaign print tied to your creative."
+      },
+      "consulting": {
+        "description": "Media mix, campaign planning, and guidance before creative and placement."
+      },
+      "softwareDevelopment": {
+        "description": "Websites, AI tools, and mobile apps that support campaigns and day-to-day operations."
+      }
+    },
+    "whyPartner": {
+      "sectionLabel": "(Why partner with Impex)",
+      "stat1": {
+        "title": "Trusted on leading Marathi news channels",
+        "label": "Channel relationships"
+      },
+      "stat2": {
+        "title": "Video, scroll, aston & news formats",
+        "label": "On-air formats"
+      },
+      "stat3": {
+        "title": "Kolhapur-based media team",
+        "label": "Local partnership"
+      },
+      "stat4": {
+        "title": "Brief to on-air, end to end",
+        "label": "Partner-focused delivery"
+      }
+    },
+    "channelPartnersSectionLabel": "(Channel partners)"
+  },
+  "contact": {
+    "breadcrumbCurrent": "Contact",
+    "sectionLabel": "(Contact)",
+    "heading": "Get In Touch",
+    "intro": "Tell us what you need — TV advertising, digital marketing, branding, printing, consulting, software development, or a combination — and we’ll confirm scope, timing, and next steps.",
+    "emailUsHeading": "Email Us",
+    "callUsHeading": "Call Us",
+    "visitUsHeading": "Visit Us",
+    "form": {
+      "firstName": "First Name *",
+      "lastName": "Last Name *",
+      "selectCategory": "Select a Category",
+      "categoryTvAdvertising": "TV Advertising",
+      "categoryDigitalMarketing": "Digital Marketing",
+      "categoryBranding": "Branding",
+      "categoryPrinting": "Printing",
+      "categoryConsulting": "Consulting",
+      "categorySoftwareDevelopment": "Software Development",
+      "categoryOther": "Other",
+      "emailAddress": "Email Address *",
+      "yourMessage": "Your Message *"
+    },
+    "partnerships": {
+      "label": "Partnerships",
+      "heading": "Want to partner?",
+      "body": "Broadcasters, agencies, and brands — email us to discuss packages, channel placements, and recurring campaigns."
+    },
+    "location": {
+      "labelLower": "Visit us",
+      "heading": "Our office in Kolhapur",
+      "addressRepeat": "1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012"
+    },
+    "faq": {
+      "sectionLabel": "(Frequently Asked Questions)",
+      "q1": {
+        "question": "What does Impex Multiservices handle end to end?",
+        "answer": "We support TV advertising (spots, scrolls, bands, news branding, interview episodes), digital marketing, branding, printing, consulting, and software development (websites, AI, mobile apps) — from strategy and creative through placement, production, and delivery. Share your pillar and timeline and we’ll outline what we handle in-house versus what needs channel or vendor coordination."
+      },
+      "q2": {
+        "question": "Which channels and formats do you support?",
+        "answer": "For TV we work with Maharashtra news partners including ABP Majha, Saam TV, TV9 Marathi, and Zee Marathi. Digital, brand, print, and consulting engagements are scoped per project. TV formats and slots vary by channel — we’ll match options to your goals when you reach out."
+      },
+      "q3": {
+        "question": "How do I book a slot or start a project?",
+        "answer": "Submit the contact form or email info@impexservices.co.in with your category, air dates, duration, and any brand guidelines. We confirm availability, share a brief scope and quote, and begin production after your approval and any required advance — call +91 98229 12267 if you need to move quickly."
+      },
+      "q4": {
+        "question": "What lead time should I plan for?",
+        "answer": "Lead time depends on pillar and scope. Simple TV scroll or band updates may go live within a few days; new video spots, digital campaigns, brand packages, or print runs typically need one to three weeks. Mention your launch or on-air date when you reach out so we can plan accordingly."
+      }
+    }
+  },
+  "servicesPage": {
+    "breadcrumbCurrent": "Services",
+    "heroLabels": {
+      "capabilities": "Capabilities"
+    },
+    "heading": "Media, branding & growth.",
+    "intro": "Kolhapur partner for TV advertising, digital marketing, branding, printing, consulting, and software development—one team from brief to rollout. Explore each pillar for formats, process, and how we quote work.",
+    "gridSectionLabel": "(Services)",
+    "cards": {
+      "tvAdvertising": {
+        "description": "Maharashtra news TV placements—spots, scrolls, aston and L-bands, news branding, and interview episodes—with partner channel coordination."
+      },
+      "digitalMarketing": {
+        "description": "Social, paid ads, content, SEO basics, and reporting—planned to reinforce TV flights and local brand stories."
+      },
+      "branding": {
+        "description": "Identity, guidelines, and campaign kits built for TV, digital, and print production—not slide decks that stop at kickoff."
+      },
+      "printing": {
+        "description": "Brochures, flex, POS, and outdoor timed to media flights—with artwork checks before production."
+      },
+      "consulting": {
+        "description": "Media mix, budgets, and go-to-market plans grounded in Maharashtra TV partnerships and local realities."
+      },
+      "softwareDevelopment": {
+        "description": "Websites, practical AI tools, and mobile apps that capture demand your campaigns create."
+      }
+    },
+    "rates": {
+      "sectionLabel": "(Rates)",
+      "intro": "Every engagement is custom. Scope, channels, quantities, and timelines shape the quote—we recommend options after we understand your goals.",
+      "tvAdvertising": {
+        "description": "Channel, format, and flight length drive cost."
+      },
+      "digitalMarketing": {
+        "description": "Platforms, spend, and content volume shape packages."
+      },
+      "branding": {
+        "description": "Refresh vs full system and deliverable depth."
+      },
+      "printing": {
+        "description": "Quantities, finishes, and delivery timing."
+      },
+      "consulting": {
+        "description": "Discovery depth and whether execution follows."
+      },
+      "softwareDevelopment": {
+        "description": "Platforms, features, and post-launch support."
+      }
+    },
+    "engage": {
+      "label": "How we engage",
+      "heading": "One brief. Clear plan. Then we build or book.",
+      "body": "Tell us the pillar—or combination—you need. We respond with scope options, timelines, and what Impex handles in-house versus with channel partners."
+    }
+  },
+  "portfolio": {
+    "breadcrumbCurrent": "Portfolio",
+    "heroLabels": {
+      "formats": "Formats",
+      "portfolio": "Portfolio"
+    },
+    "heading": "Work across TV formats and integrated brand campaigns on Maharashtra news channels",
+    "filters": {
+      "all": "All",
+      "videoAds": "Video Ads",
+      "onAirBranding": "On-air Branding",
+      "episodes": "Episodes"
+    },
+    "works": {
+      "scrollingAd": {
+        "title": "Scrolling Ad",
+        "category": "On-air Branding",
+        "description": "Format example — representative layout for ticker-style placements."
+      },
+      "astonBand": {
+        "title": "Aston Band",
+        "categoryOnAir": "On-air Branding",
+        "description": "Format example — lower-third style branding during news segments."
+      },
+      "videoAd": {
+        "title": "Video Ad",
+        "categoryVideoAds": "Video Ads",
+        "description": "Format example — full commercial spot in program breaks."
+      },
+      "interviewEpisode": {
+        "title": "Interview Episode",
+        "categoryEpisodes": "Episodes",
+        "description": "Format example — sponsored talk or brand feature segment."
+      }
+    },
+    "partners": {
+      "labels": {
+        "partners": "Partners",
+        "channels": "Channels"
+      },
+      "intro": "We coordinate TV placements with leading Maharashtra news broadcasters. Slots and formats vary by channel and program."
+    },
+    "alsoAvailable": {
+      "label": "Also available",
+      "body": "This portfolio highlights TV format examples. We also deliver digital marketing, branding, and print production — explore each service for scope and how it fits with your on-air plan."
+    }
+  },
+  "tvAdvertising": {
+    "breadcrumbCurrent": "TV Advertising",
+    "serviceLabel": "Service · TV Advertising",
+    "heading": "TV advertising & on-air branding.",
+    "intro": "Impex Multiservices plans and places your brand on Maharashtra news television—from full video spots and tickers to aston bands, L-bands, news-segment sponsorships, and interview episodes. We work from your brief through creative specs and partner booking so local and regional brands get clear options before anything goes on air.",
+    "whyTv": {
+      "label": "Why TV with Impex",
+      "heading": "Regional news reach with a single accountable partner.",
+      "body": "Maharashtra news audiences still reward well-timed on-air presence. We shortlist channels and formats against your geography and offer, then keep creative and booking aligned so campaigns don’t stall between agency, client, and broadcaster."
+    },
+    "formatCards": {
+      "videoAds": {
+        "title": "Video Ads on TV",
+        "description": "Full commercial spots booked into prime and supplementary news breaks. We match daypart and channel mix to your audience, then coordinate creative length and delivery specs before air."
+      },
+      "scrollingAds": {
+        "title": "Scrolling Ads on TV",
+        "description": "Ticker-style messages that run during live news and bulletin windows—ideal for offers, openings, and reminder campaigns that need frequent impressions without a full spot."
+      },
+      "astonBand": {
+        "title": "Aston Band Ads on TV",
+        "description": "Lower-third brand strips that stay on screen during programming for sustained presence while the story continues above the band."
+      },
+      "lBand": {
+        "title": "L Band Branding",
+        "description": "L-shaped on-screen frames that wrap the picture for high recall. Strong when you want brand dominance without interrupting the news narrative."
+      },
+      "breakingNews": {
+        "title": "Breaking News Branding",
+        "description": "Brand presence tied to breaking-news graphics and special coverage windows when viewership spikes—planned with partners when inventory and editorial allow."
+      },
+      "headlineNews": {
+        "title": "Headline News Branding",
+        "description": "Sponsored branding inside headline segments and daily rundowns viewers return to—steady awareness for regional brands building habit association."
+      },
+      "interviewEpisode": {
+        "title": "Interview-based Episode",
+        "description": "Longer-form interview or feature episodes that put your brand, founder, or story on air. Specs, guest prep, and slot timing are coordinated with the channel."
+      }
+    },
+    "partnersIntro": "We place media with partners including ABP Majha, Saam TV, TV9 Marathi, and Zee Marathi. Available formats and slots vary by channel and program—we’ll match options to your campaign goals.",
+    "process": {
+      "brief": {
+        "title": "Brief",
+        "body": "Share brand, audience, geography, budget range, and preferred formats or flight dates."
+      },
+      "plan": {
+        "title": "Plan",
+        "body": "We shortlist channels and formats, confirm creative specs, and present a clear placement plan before booking."
+      },
+      "onAir": {
+        "title": "On air",
+        "body": "Creative is checked against broadcast requirements, slots are booked through partners, and you get confirmation of what airs when."
+      }
+    },
+    "pricing": {
+      "heading": "TV placement pricing",
+      "factor1": "Channel and program inventory",
+      "factor2": "Format mix (spot, scroll, band, episode)",
+      "factor3": "Flight length and dayparts"
+    }
+  },
+  "branding": {
+    "breadcrumbCurrent": "Branding",
+    "serviceLabel": "Service · Branding",
+    "heading": "Brand identity across every channel.",
+    "intro": "Identity, guidelines, and campaign look-and-feel that stay consistent across Maharashtra TV, digital, and print. Impex builds systems your team, printers, and media partners can actually use—not slide decks that die after the kickoff.",
+    "identity": {
+      "label": "Identity systems",
+      "heading": "A brand kit that survives production.",
+      "body": "On-air bugs, flex banners, and social posts fail when files and rules are unclear. We define logo usage, color, type, and campaign kits so TV, print, and digital stay recognizably yours."
+    },
+    "offerings": {
+      "logoRefresh": {
+        "title": "Logo & identity refresh",
+        "description": "Refine or rebuild core marks with clear variants for light/dark, screen, and print—ready for partners who need clean files."
+      },
+      "guidelines": {
+        "title": "Brand guidelines",
+        "description": "Practical rules for logo, color, type, and spacing your staff and vendors can follow without guessing."
+      },
+      "campaignKits": {
+        "title": "Campaign kits",
+        "description": "Locked visual systems for a launch or season—templates and assets that keep ads, print, and social aligned."
+      },
+      "onAirPrint": {
+        "title": "On-air & print adaptation",
+        "description": "Specs that respect broadcast safe areas and print finishes so the same brand doesn’t fall apart between media."
+      },
+      "assetHandoff": {
+        "title": "Asset handoff",
+        "description": "Organized file packs (formats, naming, usage notes) so printers, editors, and digital teams work from one source."
+      },
+      "crossSell": {
+        "title": "Cross-sell with media",
+        "description": "When branding leads into TV or print, we keep the same team on the next step—fewer translation errors between identity and placement."
+      }
+    },
+    "process": {
+      "audit": {
+        "title": "Audit",
+        "body": "Review where the brand shows up today—TV, print, social, signage—and what’s broken or inconsistent."
+      },
+      "define": {
+        "title": "Define",
+        "body": "Lock direction, then build marks, rules, and kits your operators can apply."
+      },
+      "rollOut": {
+        "title": "Roll out",
+        "body": "Hand off files and, when needed, support first TV/print/digital uses so the system sticks."
+      }
+    },
+    "pricing": {
+      "heading": "Branding project pricing",
+      "factor1": "Scope (refresh vs full system)",
+      "factor2": "Deliverables and file complexity",
+      "factor3": "Number of review rounds"
+    }
+  },
+  "digitalMarketing": {
+    "breadcrumbCurrent": "Digital Marketing",
+    "serviceLabel": "Service · Digital Marketing",
+    "heading": "Digital marketing that pairs with TV.",
+    "intro": "Reach Maharashtra audiences on social and search with content, paid campaigns, and clear reporting—aligned with your TV flights and local brand story. Impex keeps online and on-air work in one conversation so creative, timing, and messaging stay consistent.",
+    "onlineOnAir": {
+      "label": "Online + on-air",
+      "heading": "Campaigns that extend beyond the screen.",
+      "body": "When TV builds awareness, digital captures demand and conversation. We plan platforms, creative, and spend against the same brief as your media placements—so Kolhapur and regional brands aren’t juggling separate agencies for the same story."
+    },
+    "offerings": {
+      "social": {
+        "title": "Social media management",
+        "description": "Planning, posting, and community touchpoints in a brand voice that matches your on-air and print creative. Calendars stay practical for local businesses—not content for content’s sake."
+      },
+      "metaGoogle": {
+        "title": "Meta & Google ads",
+        "description": "Paid campaigns with audience targeting and creative suited to your offer, geography, and budget. We propose spend ranges in plain language before anything launches."
+      },
+      "contentCalendars": {
+        "title": "Content calendars",
+        "description": "Structured themes and schedules so messaging stays consistent across weeks of TV, print, and social—especially useful around openings, festivals, and product pushes."
+      },
+      "seoBasics": {
+        "title": "SEO basics",
+        "description": "On-page fundamentals and local visibility practices so your website supports the same campaigns you’re running on TV and ads."
+      },
+      "reporting": {
+        "title": "Campaign reporting",
+        "description": "Periodic summaries of what ran, what performed, and what to adjust next—shared in a rhythm we agree up front."
+      },
+      "tvDigitalBundles": {
+        "title": "TV + digital bundles",
+        "description": "When you’re already placing Maharashtra TV, we can layer digital so retargeting, search, and social reinforce the same flight instead of competing messages."
+      }
+    },
+    "process": {
+      "brief": {
+        "title": "Brief",
+        "body": "Goals, geography, offers, and any TV or print already planned."
+      },
+      "plan": {
+        "title": "Plan",
+        "body": "Channels, creative needs, and a spend outline you can approve before setup."
+      },
+      "deliver": {
+        "title": "Deliver",
+        "body": "Launch, optimize, and report on a cadence tied to your campaign timeline."
+      }
+    },
+    "pricing": {
+      "heading": "Digital campaign pricing",
+      "factor1": "Platforms and ad spend",
+      "factor2": "Content volume and production",
+      "factor3": "Reporting depth and duration"
+    }
+  },
+  "printing": {
+    "breadcrumbCurrent": "Printing",
+    "serviceLabel": "Service · Printing",
+    "heading": "Print that carries the campaign forward.",
+    "intro": "Cards, brochures, banners and flex, POS, and outdoor—production that supports your TV and digital flights on the ground. Impex ties artwork, finishes, and timelines to the same campaign calendar so print doesn’t arrive after the message has moved on.",
+    "groundSupport": {
+      "label": "Ground support",
+      "heading": "When the story leaves the screen.",
+      "body": "Retail, events, and outdoor still close the loop for regional brands. We produce materials that match your brand kit and land when media is live—not weeks late."
+    },
+    "offerings": {
+      "brochures": {
+        "title": "Brochures & collaterals",
+        "description": "Leaflets, folders, and leave-behinds sized for sales teams and counters—with finishes chosen for handling and shelf life."
+      },
+      "flexOutdoor": {
+        "title": "Flex & outdoor",
+        "description": "Banners and outdoor formats planned for viewing distance, mounting, and weather—aligned to locations you care about."
+      },
+      "posRetail": {
+        "title": "POS & retail",
+        "description": "In-store boards, danglers, and counter pieces that echo the same campaign look as your ads."
+      },
+      "stationery": {
+        "title": "Business stationery",
+        "description": "Cards and letterheads that match identity standards so the brand stays sharp offline."
+      },
+      "campaignTiming": {
+        "title": "Campaign timing",
+        "description": "Print schedules coordinated with TV and digital flights so openings and offers land together."
+      },
+      "artworkChecks": {
+        "title": "Artwork checks",
+        "description": "Pre-press review for bleed, resolution, and color so files don’t fail at the printer."
+      }
+    },
+    "process": {
+      "specs": {
+        "title": "Specs",
+        "body": "Confirm sizes, quantities, finishes, and delivery locations against your campaign dates."
+      },
+      "artwork": {
+        "title": "Artwork",
+        "body": "Prepare or review files for print; flag issues before plates or large runs."
+      },
+      "produceDeliver": {
+        "title": "Produce & deliver",
+        "body": "Print, finish, and hand off so materials are ready when media and events need them."
+      }
+    },
+    "pricing": {
+      "heading": "Print production pricing",
+      "factor1": "Quantity and sizes",
+      "factor2": "Paper, flex, and finishes",
+      "factor3": "Delivery locations and timing"
+    }
+  },
+  "consulting": {
+    "breadcrumbCurrent": "Consulting",
+    "serviceLabel": "Service · Consulting",
+    "heading": "Media strategy built for Maharashtra.",
+    "intro": "Practical consulting on where to spend, what to run, and how to launch—grounded in TV partnerships and local market realities. Engagements start with your business goal, not a pre-set media template, and can stay advisory or roll into Impex execution.",
+    "clarity": {
+      "label": "Clarity before spend",
+      "heading": "A plan you can act on.",
+      "body": "Budgets get wasted when TV, digital, print, and product work aren’t sequenced. We document recommendations your team can run with Impex or with existing vendors—then stay involved through execution when you want one accountable partner."
+    },
+    "offerings": {
+      "mediaMix": {
+        "title": "Media mix planning",
+        "description": "How to split attention across Maharashtra TV, digital, and ground support for a defined goal and timeline."
+      },
+      "budget": {
+        "title": "Budget guidance",
+        "description": "Plain-language ranges and trade-offs so leadership can approve spend without jargon."
+      },
+      "gtm": {
+        "title": "Go-to-market outlines",
+        "description": "Launch sequencing for openings, products, or seasonal pushes—what needs to be ready before media goes live."
+      },
+      "channelShortlists": {
+        "title": "Channel shortlists",
+        "description": "Which partner channels and formats fit your geography—and what to skip."
+      },
+      "roadmap": {
+        "title": "Engagement roadmap",
+        "description": "Discovery → written plan → optional execution with Impex for TV, digital, branding, print, or software."
+      },
+      "performanceReview": {
+        "title": "Performance review",
+        "description": "After a flight, we review what ran against the original brief and recommend the next cycle."
+      }
+    },
+    "process": {
+      "discovery": {
+        "title": "Discovery",
+        "body": "Workshops or structured interviews on goals, audience, competitors, and constraints."
+      },
+      "planDoc": {
+        "title": "Plan doc",
+        "body": "A written recommendation covering mix, timeline, and next actions—usable with or without Impex execution."
+      },
+      "optionalBuild": {
+        "title": "Optional build",
+        "body": "If you want one team, we carry the plan into booking, creative, print, or product work."
+      }
+    },
+    "pricing": {
+      "heading": "Consulting engagement pricing",
+      "factor1": "Depth of discovery",
+      "factor2": "Deliverables (workshop vs full plan)",
+      "factor3": "Whether execution follows"
+    }
+  },
+  "softwareDevelopment": {
+    "breadcrumbCurrent": "Software Development",
+    "serviceLabel": "Service · Software Development",
+    "heading": "Websites, AI & apps that convert campaigns.",
+    "intro": "Impex builds the digital products your campaigns send people to—business websites, practical AI assistants, and mobile apps. Ideal for brands that already work with us on TV, digital, branding, and print, so media and software share one brief, one brand system, and one accountable team.",
+    "tags": {
+      "websiteDevelopment": "Website development",
+      "aiSolutions": "AI solutions",
+      "mobileApps": "Mobile apps"
+    },
+    "whySoftware": {
+      "label": "Why software with Impex",
+      "heading": "TV and ads create demand. Software captures it.",
+      "paragraph1": "A TV spot or Meta campaign only pays off if visitors can book, enquire, browse a catalog, or talk to your business online. We design and ship that layer—sites, AI helpers, and apps—using the same brand kit that powers your on-air and print work.",
+      "paragraph2": "You are not buying a distant IT vendor. You get a partner who already understands your media flights, creative deadlines, and market—so landing pages can launch with the campaign, not three weeks after."
+    },
+    "sidebar": {
+      "builtForTitle": "Built for",
+      "builtForBody": "Retail, education, healthcare, hospitality, real estate, manufacturing, and service brands that need a clear digital front door—not an enterprise rewrite.",
+      "pairedWithTitle": "Paired with",
+      "pairedWithBody": "TV advertising, digital marketing, and branding—so URL, creative, and product feel like one system.",
+      "pairedWithTvLink": "TV advertising",
+      "pairedWithDigitalLink": "digital marketing",
+      "pairedWithBrandingLink": "branding",
+      "howWeScopeTitle": "How we scope",
+      "howWeScopeBody": "Plain-language milestones, reviewable builds, and handoff docs. We recommend stack and features from the job to be done—not a fixed technology pitch."
+    },
+    "coreOfferings": {
+      "label": "Core offerings",
+      "heading": "Three product paths. One delivery team.",
+      "intro": "Start with the outcome—leads, bookings, catalogs, or automation—then choose website, AI, mobile, or a combination. Supporting work (integrations, UI polish, campaign landers) layers on as needed.",
+      "website": {
+        "sectionLabel": "01 · Website development",
+        "title": "Sites that carry the campaign.",
+        "body": "Business websites, multi-page brand sites, and focused landing pages with clear structure, mobile-ready layouts, and SEO-friendly handoff. Built so Meta, Google, and TV creatives can point to a destination that loads fast and matches your identity.",
+        "bullet1": "Corporate & SME sites, service and product pages",
+        "bullet2": "Campaign landers timed to media flights",
+        "bullet3": "CMS or static builds with content training"
+      },
+      "ai": {
+        "sectionLabel": "02 · AI solutions",
+        "title": "Assistants that do real work.",
+        "body": "Practical AI for growing businesses: website chat that answers common questions, lead capture flows, and light workflow automation. We define data needs and limits up front—so expectations stay tied to measurable tasks, not vague “AI transformation.”",
+        "bullet1": "FAQ / enquiry chatbots on your site or WhatsApp-ready flows",
+        "bullet2": "Lead qualification and form follow-ups",
+        "bullet3": "Content or ops helpers scoped to your team’s process"
+      },
+      "mobile": {
+        "sectionLabel": "03 · Mobile application development",
+        "title": "Apps for sales, bookings & ops.",
+        "body": "Android, iOS, or cross-platform apps when a phone is the right surface—appointments, catalogs, field sales, or internal checklists. UX follows your brand kit so the app feels like an extension of the same campaign language customers see on TV and social.",
+        "bullet1": "Customer-facing booking and catalog apps",
+        "bullet2": "Field / staff tools for day-to-day operations",
+        "bullet3": "Store or enterprise distribution as the use case needs"
+      }
+    },
+    "alsoAvailable": {
+      "label": "Also available",
+      "integrations": {
+        "title": "Integrations & maintenance",
+        "description": "Payments, forms, CRM hooks, analytics, and optional retainers for fixes and small upgrades after go-live."
+      },
+      "uiPolish": {
+        "title": "UI polish aligned to brand",
+        "description": "Screens and components matched to identity systems from our branding work—consistent with print and on-air creative."
+      },
+      "campaignLanders": {
+        "title": "Campaign landing builds",
+        "description": "Fast, focused URLs for openings, festivals, and TV flights when you need a destination—not a full replatform."
+      }
+    },
+    "delivery": {
+      "label": "How delivery works",
+      "heading": "From job-to-be-done to live product.",
+      "discover": {
+        "label": "01 · Discover",
+        "body": "We map users, offers, geography, and any TV/digital flights already planned. You leave with a written scope: platforms, features, timeline, and what “done” means."
+      },
+      "designBuild": {
+        "label": "02 · Design & build",
+        "body": "Milestones you can click through. Brand, content, and integrations are checked as we go—so launch isn’t a surprise dump of unfinished screens."
+      },
+      "launchSupport": {
+        "label": "03 · Launch & support",
+        "body": "Ship, train your team, hand over docs and access. Optional maintenance keeps the product stable while your next media cycle runs."
+      }
+    },
+    "context": {
+      "label": "Context",
+      "heading": "Software that sits next to media—not in a silo.",
+      "paragraph1": "When we place TV or run Meta ads, we already know the offer, audience, and creative. Software projects inherit that context instead of restarting discovery from zero.",
+      "paragraph2": "Identity from branding work becomes UI: colors, type, and logo rules applied to screens so the app or site doesn’t fight your flex banners or on-air look.",
+      "paragraph3": "Need only a lander for a flight? Or a full site plus chatbot? We scale down or up—contact for a scoped plan before any build starts.",
+      "linkDigitalMarketingLower": "Digital marketing"
+    },
+    "pricing": {
+      "heading": "Software project pricing",
+      "factor1": "Website vs AI vs mobile (or a combined package)",
+      "factor2": "Feature depth, content volume, and design polish",
+      "factor3": "Payments, CRM, and third-party integrations",
+      "factor4": "Timeline and post-launch support",
+      "cardTitle": "Start with a scope call",
+      "cardBody": "Tell us the job (leads, bookings, catalog, automation), platforms you need, and any media dates. We’ll recommend a build path and timeline—no fixed price list online."
+    }
+  },
+  "script": {
+    "serviceLinks": {
+      "tvAdvertising": "TV Advertising",
+      "digitalMarketing": "Digital Marketing",
+      "branding": "Branding",
+      "printing": "Printing",
+      "consulting": "Consulting",
+      "softwareDevelopment": "Software Development"
+    },
+    "allServices": "All Services",
+    "servicesMobileLabel": "Services"
+  }
+}

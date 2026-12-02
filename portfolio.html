@@ -1,19 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+    <script>
+      (function () {
+        try {
+          var lang = localStorage.getItem("impex-lang");
+          if (lang !== "en" && lang !== "mr") lang = "en";
+          document.documentElement.lang = lang;
+          document.documentElement.setAttribute("data-lang", lang);
+          document.documentElement.classList.add(lang === "mr" ? "lang-mr" : "lang-en");
+          if (lang === "mr") document.documentElement.classList.add("i18n-pending");
+        } catch (e) {}
+      })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impex Multiservices - Portfolio</title>
+    <title data-i18n="meta.portfolio">Impex Multiservices - Portfolio</title>
     <link rel="icon" href="data:,">
     <link rel="shortcut icon" href="./assets/images/company/favicon-impex.jpg" type="image/x-icon">    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
         @theme {
-            --font-sans: "Montserrat", sans-serif;
+            --font-sans: "Montserrat", "Noto Sans Devanagari", sans-serif;
             --color-brand-dark: #0a0a0a;
             --color-brand-light: #ffffff;
             --color-brand-gray: #1a1a1a;
@@ -24,22 +37,30 @@
     <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body class="bg-brand-dark text-brand-light font-sans antialiased overflow-x-hidden selection:bg-brand-light selection:text-brand-dark">
+    <div id="i18n-live" class="sr-only" aria-live="polite"></div>
+
 
     <!-- Navbar -->
     <header class="fixed top-0 left-0 w-full z-50 px-6 py-3 flex flex-nowrap justify-between items-center gap-4 site-header">
         <a href="index.html" class="text-lg font-semibold uppercase tracking-widest flex items-center gap-2 z-[60]">
-          <img src="assets/images/company/impex-logo.png" alt="Impex Multiservices" class="h-10 md:h-12 w-auto object-contain" />
+          <span class="site-logo-wrap"><img src="assets/images/company/impex-logo.png" alt="Impex Multiservices" class="h-10 md:h-12 w-auto object-contain"  data-i18n-alt="alt.impexMultiservices" /></span>
         </a>
         <nav class="hidden lg:flex items-center gap-8 text-[10px] font-semibold uppercase tracking-widest">
-            <a href="index.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span>Home</span></a>
-            <a href="portfolio.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span>Portfolio</span></a>
-            <a href="about.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span>About</span></a>
-            <a href="services.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span>Services</span></a>
-            <a href="contact.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span>Contact</span></a>
+            <a href="index.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span data-i18n="nav.home">Home</span></a>
+            <a href="portfolio.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span data-i18n="nav.portfolio">Portfolio</span></a>
+            <a href="about.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span data-i18n="nav.about">About</span></a>
+            <a href="services.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span data-i18n="nav.services">Services</span></a>
+            <a href="contact.html" class="flex gap-2 items-center hover:opacity-50 transition-opacity"><span data-i18n="nav.contact">Contact</span></a>
         </nav>
         <div class="flex items-center gap-4 z-[60]">
+
+        <div class="lang-toggle" data-lang-toggle role="group" aria-label="Language" tabindex="0">
+          <span class="lang-toggle__thumb" data-lang="en" aria-hidden="true"></span>
+          <button type="button" class="lang-toggle__option is-active" data-lang-option="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-toggle__option" data-lang-option="mr" aria-pressed="false">मराठी</button>
+        </div>
             <a href="contact.html" class="hidden lg:flex items-center gap-3 bg-brand-light text-brand-dark px-6 py-2.5 rounded-full hover:bg-gray-200 transition-colors">
-                <span class="text-[10px] font-semibold uppercase tracking-wider">Contact</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider" data-i18n="nav.contact">Contact</span>
             </a>
             <button id="mobile-menu-btn" class="lg:hidden flex flex-col justify-center items-center gap-[6px] w-10 h-10 z-[60] focus:outline-none">
                 <span class="w-6 h-[1px] bg-brand-light transition-all duration-300"></span>
@@ -51,11 +72,11 @@
     </header>
     <!-- Mobile Dropdown Menu -->
         <div id="mobile-menu-overlay" class="site-mobile-menu fixed right-6 bg-[#121212] border border-[#2a2a2a] rounded-2xl flex flex-col items-center gap-5 py-6 px-2 opacity-0 pointer-events-none transition-all duration-300 z-50 shadow-2xl translate-y-[-10px]">
-            <a href="index.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1">Home</a>
-            <a href="portfolio.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1">Portfolio</a>
-            <a href="about.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1">About</a>
-            <a href="services.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1">Services</a>
-            <a href="contact.html" class="text-[10px] font-semibold uppercase tracking-widest text-brand-dark bg-brand-light px-6 py-2.5 rounded-full hover:bg-gray-300 transition-colors mt-2">Contact</a>
+            <a href="index.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1" data-i18n="nav.home">Home</a>
+            <a href="portfolio.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1" data-i18n="nav.portfolio">Portfolio</a>
+            <a href="about.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1" data-i18n="nav.about">About</a>
+            <a href="services.html" class="text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1" data-i18n="nav.services">Services</a>
+            <a href="contact.html" class="text-[10px] font-semibold uppercase tracking-widest text-brand-dark bg-brand-light px-6 py-2.5 rounded-full hover:bg-gray-300 transition-colors mt-2" data-i18n="nav.contact">Contact</a>
         </div>
 
     <!-- Main Content -->
@@ -65,25 +86,25 @@
             <!-- Hero Section -->
             <section class="w-full pt-40 pb-12 px-6 bg-brand-dark">
                 <div class="max-w-7xl mx-auto flex flex-col gap-12">
-                    <nav class="site-breadcrumb fade-up" aria-label="Breadcrumb">
-                        <a href="index.html">Home</a>
+                    <nav class="site-breadcrumb fade-up" aria-label="Breadcrumb" data-i18n-aria="aria.breadcrumb">
+                        <a href="index.html" data-i18n="nav.home">Home</a>
                         <span aria-hidden="true">/</span>
-                        <span aria-current="page">Portfolio</span>
+                        <span aria-current="page" data-i18n="portfolio.breadcrumbCurrent">Portfolio</span>
                         </nav>
                     
                     <div class="flex justify-between items-start text-[10px] font-semibold uppercase tracking-widest text-gray-500 fade-up">
-                        <span>Formats</span><span>(04)</span><span>Portfolio</span>
+                        <span data-i18n="portfolio.heroLabels.formats">Formats</span><span data-i18n="common.section04">(04)</span><span data-i18n="nav.portfolio">Portfolio</span>
                     </div>
-                    <h1 class="break-words text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-medium tracking-tight leading-[1.1] max-w-4xl text-reveal">
+                    <h1 class="break-words text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-medium tracking-tight leading-[1.1] max-w-4xl text-reveal" data-i18n="portfolio.heading">
                         Work across TV formats and integrated brand campaigns on Maharashtra news channels
                     </h1>
                     
                     <!-- Filter Bar -->
                     <div class="flex flex-wrap items-center gap-6 mt-8 fade-up border-b border-brand-border pb-4">
-                        <button class="filter-btn active text-xs font-semibold uppercase tracking-widest text-brand-light transition-colors" data-filter="all">All</button>
-                        <button class="filter-btn text-xs font-semibold uppercase tracking-widest text-gray-500 hover:text-brand-light transition-colors" data-filter="video-ads">Video Ads</button>
-                        <button class="filter-btn text-xs font-semibold uppercase tracking-widest text-gray-500 hover:text-brand-light transition-colors" data-filter="on-air-branding">On-air Branding</button>
-                        <button class="filter-btn text-xs font-semibold uppercase tracking-widest text-gray-500 hover:text-brand-light transition-colors" data-filter="episodes">Episodes</button>
+                        <button class="filter-btn active text-xs font-semibold uppercase tracking-widest text-brand-light transition-colors" data-filter="all" data-i18n="portfolio.filters.all">All</button>
+                        <button class="filter-btn text-xs font-semibold uppercase tracking-widest text-gray-500 hover:text-brand-light transition-colors" data-filter="video-ads" data-i18n="portfolio.works.videoAd.categoryVideoAds">Video Ads</button>
+                        <button class="filter-btn text-xs font-semibold uppercase tracking-widest text-gray-500 hover:text-brand-light transition-colors" data-filter="on-air-branding" data-i18n="portfolio.works.astonBand.categoryOnAir">On-air Branding</button>
+                        <button class="filter-btn text-xs font-semibold uppercase tracking-widest text-gray-500 hover:text-brand-light transition-colors" data-filter="episodes" data-i18n="portfolio.works.interviewEpisode.categoryEpisodes">Episodes</button>
                     </div>
                 </div>
             </section>
@@ -97,14 +118,14 @@
                         <div class="work-item break-inside-avoid mb-24 w-full" data-category="on-air-branding">
                             <a href="tv-advertising.html" class="group flex flex-col gap-6">
                                 <div class="w-full aspect-[4/5] overflow-hidden rounded-lg relative">
-                                    <img src="assets/images/impex/format-scrolling-ad.jpg" alt="Scrolling Ad on-air branding mockup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                    <img src="assets/images/impex/format-scrolling-ad.jpg" alt="Scrolling Ad on-air branding mockup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-i18n-alt="alt.scrollingAdMockup">
                                 </div>
                                 <div class="flex flex-col gap-2 border-t border-brand-border pt-4 px-2">
                                     <div class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
-                                        <h3 class="break-words text-2xl font-semibold uppercase tracking-tight">Scrolling Ad</h3>
-                                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">On-air Branding</span>
+                                        <h3 class="break-words text-2xl font-semibold uppercase tracking-tight" data-i18n="portfolio.works.scrollingAd.title">Scrolling Ad</h3>
+                                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="portfolio.works.astonBand.categoryOnAir">On-air Branding</span>
                                     </div>
-                                    <p class="text-xs text-gray-500 font-light">Format example — representative layout for ticker-style placements.</p>
+                                    <p class="text-xs text-gray-500 font-light" data-i18n="portfolio.works.scrollingAd.description">Format example — representative layout for ticker-style placements.</p>
                                 </div>
                             </a>
                         </div>
@@ -113,14 +134,14 @@
                         <div class="work-item break-inside-avoid mb-24 w-full" data-category="on-air-branding">
                             <a href="tv-advertising.html" class="group flex flex-col gap-6">
                                 <div class="w-full aspect-[4/5] overflow-hidden rounded-lg relative">
-                                    <img src="assets/images/impex/format-aston-band.jpg" alt="Aston band on-air branding mockup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                    <img src="assets/images/impex/format-aston-band.jpg" alt="Aston band on-air branding mockup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-i18n-alt="alt.astonBandMockup">
                                 </div>
                                 <div class="flex flex-col gap-2 border-t border-brand-border pt-4 px-2">
                                     <div class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
-                                        <h3 class="break-words text-2xl font-semibold uppercase tracking-tight">Aston Band</h3>
-                                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">On-air Branding</span>
+                                        <h3 class="break-words text-2xl font-semibold uppercase tracking-tight" data-i18n="portfolio.works.astonBand.title">Aston Band</h3>
+                                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="portfolio.works.astonBand.categoryOnAir">On-air Branding</span>
                                     </div>
-                                    <p class="text-xs text-gray-500 font-light">Format example — lower-third style branding during news segments.</p>
+                                    <p class="text-xs text-gray-500 font-light" data-i18n="portfolio.works.astonBand.description">Format example — lower-third style branding during news segments.</p>
                                 </div>
                             </a>
                         </div>
@@ -134,14 +155,14 @@
                                             <div class="w-0 h-0 border-t-[8px] border-t-transparent border-l-[14px] border-l-white border-b-[8px] border-b-transparent ml-1"></div>
                                         </div>
                                     </div>
-                                    <img src="assets/images/impex/format-video-ad.jpg" alt="Video Ad TV commercial mockup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                    <img src="assets/images/impex/format-video-ad.jpg" alt="Video Ad TV commercial mockup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-i18n-alt="alt.videoAdMockup">
                                 </div>
                                 <div class="flex flex-col gap-2 border-t border-brand-border pt-4 px-2">
                                     <div class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
-                                        <h3 class="break-words text-2xl font-semibold uppercase tracking-tight">Video Ad</h3>
-                                        <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-light">Video Ads</span>
+                                        <h3 class="break-words text-2xl font-semibold uppercase tracking-tight" data-i18n="portfolio.works.videoAd.title">Video Ad</h3>
+                                        <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-light" data-i18n="portfolio.works.videoAd.categoryVideoAds">Video Ads</span>
                                     </div>
-                                    <p class="text-xs text-gray-500 font-light">Format example — full commercial spot in program breaks.</p>
+                                    <p class="text-xs text-gray-500 font-light" data-i18n="portfolio.works.videoAd.description">Format example — full commercial spot in program breaks.</p>
                                 </div>
                             </a>
                         </div>
@@ -155,14 +176,14 @@
                                             <div class="w-0 h-0 border-t-[8px] border-t-transparent border-l-[14px] border-l-white border-b-[8px] border-b-transparent ml-1"></div>
                                         </div>
                                     </div>
-                                    <img src="assets/images/impex/format-interview.jpg" alt="Interview Episode studio mockup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                    <img src="assets/images/impex/format-interview.jpg" alt="Interview Episode studio mockup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-i18n-alt="alt.interviewEpisodeMockup">
                                 </div>
                                 <div class="flex flex-col gap-2 border-t border-brand-border pt-4 px-2">
                                     <div class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
-                                        <h3 class="break-words text-2xl font-semibold uppercase tracking-tight">Interview Episode</h3>
-                                        <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-light">Episodes</span>
+                                        <h3 class="break-words text-2xl font-semibold uppercase tracking-tight" data-i18n="portfolio.works.interviewEpisode.title">Interview Episode</h3>
+                                        <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-light" data-i18n="portfolio.works.interviewEpisode.categoryEpisodes">Episodes</span>
                                     </div>
-                                    <p class="text-xs text-gray-500 font-light">Format example — sponsored talk or brand feature segment.</p>
+                                    <p class="text-xs text-gray-500 font-light" data-i18n="portfolio.works.interviewEpisode.description">Format example — sponsored talk or brand feature segment.</p>
                                 </div>
                             </a>
                         </div>
@@ -175,20 +196,20 @@
             <section id="partners" class="w-full px-6 py-16 md:py-20 border-t border-brand-border bg-brand-dark">
                 <div class="max-w-7xl mx-auto flex flex-col gap-10">
                     <div class="flex justify-between items-start text-[10px] font-semibold uppercase tracking-widest text-gray-500 fade-up">
-                        <span>Partners</span><span>(04)</span><span>Channels</span>
+                        <span data-i18n="portfolio.partners.labels.partners">Partners</span><span data-i18n="common.section04">(04)</span><span data-i18n="portfolio.partners.labels.channels">Channels</span>
                     </div>
-                    <p class="text-sm md:text-base text-gray-400 font-light leading-relaxed max-w-3xl fade-up">
+                    <p class="text-sm md:text-base text-gray-400 font-light leading-relaxed max-w-3xl fade-up" data-i18n="portfolio.partners.intro">
                         We coordinate TV placements with leading Maharashtra news broadcasters. Slots and formats vary by channel and program.
                     </p>
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 md:gap-10 items-end fade-up">
                         <a href="tv-advertising.html#partners" class="flex flex-col items-center gap-3 text-center hover:opacity-80 transition-opacity" aria-label="ABP Majha"><img src="assets/images/partners/abp-majha.svg" alt="ABP Majha" class="partner-logo h-16 md:h-20 w-auto max-w-[8.5rem] object-contain" />
-                            <span class="text-[11px] md:text-xs font-semibold uppercase tracking-widest text-brand-light">ABP Majha</span></a>
-                        <a href="tv-advertising.html#partners" class="flex flex-col items-center gap-3 text-center hover:opacity-80 transition-opacity" aria-label="Saam TV"><img src="assets/images/partners/saam-tv.png" alt="Saam TV" class="partner-logo h-16 md:h-20 w-auto max-w-[8.5rem] object-contain" />
-                            <span class="text-[11px] md:text-xs font-semibold uppercase tracking-widest text-brand-light">Saam TV</span></a>
+                            <span class="text-[11px] md:text-xs font-semibold uppercase tracking-widest text-brand-light" data-i18n="common.partnersAbpMajha">ABP Majha</span></a>
+                        <a href="tv-advertising.html#partners" class="flex flex-col items-center gap-3 text-center hover:opacity-80 transition-opacity" aria-label="Saam TV"><img src="assets/images/partners/saam-tv.jpg" alt="Saam TV" class="partner-logo h-16 md:h-20 w-auto max-w-[8.5rem] object-contain" />
+                            <span class="text-[11px] md:text-xs font-semibold uppercase tracking-widest text-brand-light" data-i18n="common.partnersSaamTv">Saam TV</span></a>
                         <a href="tv-advertising.html#partners" class="flex flex-col items-center gap-3 text-center hover:opacity-80 transition-opacity" aria-label="TV9 Marathi"><img src="assets/images/partners/tv9-marathi.svg" alt="TV9 Marathi" class="partner-logo h-16 md:h-20 w-auto max-w-[8.5rem] object-contain" />
-                            <span class="text-[11px] md:text-xs font-semibold uppercase tracking-widest text-brand-light">TV9 Marathi</span></a>
-                        <a href="tv-advertising.html#partners" class="flex flex-col items-center gap-3 text-center hover:opacity-80 transition-opacity" aria-label="Zee Marathi"><img src="assets/images/partners/zee-marathi.svg" alt="Zee Marathi" class="partner-logo h-16 md:h-20 w-auto max-w-[8.5rem] object-contain" />
-                            <span class="text-[11px] md:text-xs font-semibold uppercase tracking-widest text-brand-light">Zee Marathi</span></a>
+                            <span class="text-[11px] md:text-xs font-semibold uppercase tracking-widest text-brand-light" data-i18n="common.partnersTv9Marathi">TV9 Marathi</span></a>
+                        <a href="tv-advertising.html#partners" class="flex flex-col items-center gap-3 text-center hover:opacity-80 transition-opacity" aria-label="Zee Marathi"><img src="assets/images/partners/zee-marathi.jpg" alt="Zee Marathi" class="partner-logo h-16 md:h-20 w-auto max-w-[8.5rem] object-contain" />
+                            <span class="text-[11px] md:text-xs font-semibold uppercase tracking-widest text-brand-light" data-i18n="common.partnersZeeMarathi">Zee Marathi</span></a>
                     </div>
                 </div>
             </section>
@@ -196,18 +217,18 @@
             <!-- Also Available -->
             <section class="w-full px-6 py-16 md:py-20 border-t border-brand-border bg-brand-light text-brand-dark">
                 <div class="max-w-7xl mx-auto flex flex-col gap-8 fade-up">
-                    <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Also available</span>
-                    <p class="text-gray-600 font-light leading-relaxed max-w-2xl">
+                    <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="portfolio.alsoAvailable.label">Also available</span>
+                    <p class="text-gray-600 font-light leading-relaxed max-w-2xl" data-i18n="portfolio.alsoAvailable.body">
                         This portfolio highlights TV format examples. We also deliver digital marketing, branding, and print production — explore each service for scope and how it fits with your on-air plan.
                     </p>
                     <div class="flex flex-wrap gap-6 text-sm font-semibold uppercase tracking-widest">
-                        <a href="tv-advertising.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity">TV Advertising</a>
-                        <a href="digital-marketing.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity">Digital Marketing</a>
-                        <a href="branding.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity">Branding</a>
-                        <a href="printing.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity">Printing</a>
-                        <a href="consulting.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity">Consulting</a>
-                        <a href="software-development.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity">Software Development</a>
-                        <a href="services.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity">All Services</a>
+                        <a href="tv-advertising.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity" data-i18n="script.serviceLinks.tvAdvertising">TV Advertising</a>
+                        <a href="digital-marketing.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity" data-i18n="script.serviceLinks.digitalMarketing">Digital Marketing</a>
+                        <a href="branding.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity" data-i18n="script.serviceLinks.branding">Branding</a>
+                        <a href="printing.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity" data-i18n="script.serviceLinks.printing">Printing</a>
+                        <a href="consulting.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity" data-i18n="script.serviceLinks.consulting">Consulting</a>
+                        <a href="software-development.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity" data-i18n="script.serviceLinks.softwareDevelopment">Software Development</a>
+                        <a href="services.html" class="border-b border-brand-dark pb-1 hover:opacity-50 transition-opacity" data-i18n="nav.allServices">All Services</a>
                     </div>
                 </div>
             </section>
@@ -225,18 +246,18 @@
                 <!-- Left: Logo & Talk -->
                 <div class="flex flex-col gap-8 md:w-1/2 lg:w-1/3">
                     <a href="index.html" class="text-2xl font-bold uppercase tracking-widest flex items-center gap-3">
-          <img src="assets/images/company/impex-logo.png" alt="Impex Multiservices" class="h-14 md:h-16 w-auto object-contain" />
+          <img src="assets/images/company/impex-logo.png" alt="Impex Multiservices" class="h-14 md:h-16 w-auto object-contain"  data-i18n-alt="alt.impexMultiservices" />
         </a>
                     
                     <div class="flex flex-col gap-2">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Want to talk to us?</span>
-                        <a href="mailto:info@impexservices.co.in" class="site-footer-email text-xl sm:text-2xl md:text-3xl font-medium hover:underline underline-offset-8 transition-all">info@impexservices.co.in</a>
-                        <a href="tel:+919822912267" class="text-lg md:text-xl font-medium hover:underline underline-offset-4 transition-all mt-2">+91 98229 12267</a>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.wantToTalk">Want to talk to us?</span>
+                        <a href="mailto:info@impexservices.co.in" class="site-footer-email text-xl sm:text-2xl md:text-3xl font-medium hover:underline underline-offset-8 transition-all" data-i18n="footer.email">info@impexservices.co.in</a>
+                        <a href="tel:+919822912267" class="text-lg md:text-xl font-medium hover:underline underline-offset-4 transition-all mt-2" data-i18n="footer.phone">+91 98229 12267</a>
                     </div>
                 
               <div class="flex flex-col gap-2 pt-2">
-                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Visit Us</span>
-                <a href="https://www.google.com/maps/search/?api=1&query=1813+A+Ward+Shiv+Shakti+Apt+Nivrutti+Chowk+Kolhapur+Maharashtra+416012" target="_blank" class="text-sm md:text-base font-medium hover:underline underline-offset-4 transition-all">1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012</a>
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.visitUs">Visit Us</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=1813+A+Ward+Shiv+Shakti+Apt+Nivrutti+Chowk+Kolhapur+Maharashtra+416012" target="_blank" class="text-sm md:text-base font-medium hover:underline underline-offset-4 transition-all" data-i18n="footer.address">1813 A Ward, Shiv Shakti Apt, Nivrutti Chowk, Kolhapur, Maharashtra 416012</a>
               </div>
             </div>
 
@@ -245,52 +266,52 @@
                     
                     <!-- Menu -->
                     <div class="flex flex-col gap-6">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Menu</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.menu">Menu</span>
                         <nav class="flex flex-col gap-3 text-sm font-medium">
-                            <a href="index.html" class="hover:opacity-50 transition-opacity">Home</a>
-                            <a href="portfolio.html" class="hover:opacity-50 transition-opacity">Portfolio</a>
-                            <a href="about.html" class="hover:opacity-50 transition-opacity">About</a>
-                            <a href="services.html" class="hover:opacity-50 transition-opacity">Services</a>
-                            <a href="contact.html" class="hover:opacity-50 transition-opacity">Contact</a>
+                            <a href="index.html" class="hover:opacity-50 transition-opacity" data-i18n="nav.home">Home</a>
+                            <a href="portfolio.html" class="hover:opacity-50 transition-opacity" data-i18n="nav.portfolio">Portfolio</a>
+                            <a href="about.html" class="hover:opacity-50 transition-opacity" data-i18n="nav.about">About</a>
+                            <a href="services.html" class="hover:opacity-50 transition-opacity" data-i18n="nav.services">Services</a>
+                            <a href="contact.html" class="hover:opacity-50 transition-opacity" data-i18n="nav.contact">Contact</a>
                         </nav>
                     </div>
 
                     <div class="flex flex-col gap-6">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Services</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.servicesHeading">Services</span>
                         <nav class="flex flex-col gap-3 text-sm font-medium">
-                            <a href="tv-advertising.html" class="hover:opacity-50 transition-opacity">TV Advertising</a>
-                            <a href="digital-marketing.html" class="hover:opacity-50 transition-opacity">Digital Marketing</a>
-                            <a href="branding.html" class="hover:opacity-50 transition-opacity">Branding</a>
-                            <a href="printing.html" class="hover:opacity-50 transition-opacity">Printing</a>
-                            <a href="consulting.html" class="hover:opacity-50 transition-opacity">Consulting</a>
-                            <a href="software-development.html" class="hover:opacity-50 transition-opacity">Software Development</a>
+                            <a href="tv-advertising.html" class="hover:opacity-50 transition-opacity" data-i18n="services.tvAdvertising">TV Advertising</a>
+                            <a href="digital-marketing.html" class="hover:opacity-50 transition-opacity" data-i18n="services.digitalMarketing">Digital Marketing</a>
+                            <a href="branding.html" class="hover:opacity-50 transition-opacity" data-i18n="services.branding">Branding</a>
+                            <a href="printing.html" class="hover:opacity-50 transition-opacity" data-i18n="services.printing">Printing</a>
+                            <a href="consulting.html" class="hover:opacity-50 transition-opacity" data-i18n="services.consulting">Consulting</a>
+                            <a href="software-development.html" class="hover:opacity-50 transition-opacity" data-i18n="services.softwareDevelopment">Software Development</a>
                         </nav>
                     </div>
 
 
                     <!-- Social -->
                     <div class="flex flex-col gap-6">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500">Contact</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-500" data-i18n="footer.contactHeading">Contact</span>
                         
                         <!-- Mobile: Row of icons. Desktop: Column of icon+text -->
                         <div class="flex flex-col gap-4 md:gap-3">
-                            <a href="https://www.impexservices.co.in" target="_blank" rel="noopener noreferrer" aria-label="Website" class="flex items-center gap-3 hover:opacity-50 transition-all group">
+                            <a href="https://www.impexservices.co.in" target="_blank" rel="noopener noreferrer" aria-label="Website" class="flex items-center gap-3 hover:opacity-50 transition-all group" data-i18n-aria="aria.website">
                                 <span class="w-8 h-8 flex items-center justify-center border border-brand-dark/20 rounded-full group-hover:bg-brand-dark group-hover:text-brand-light transition-all">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                                 </span>
-                                <span class="text-sm font-medium">impexservices.co.in</span>
+                                <span class="text-sm font-medium" data-i18n="footer.websiteShort">impexservices.co.in</span>
                             </a>
-                            <a href="mailto:info@impexservices.co.in" aria-label="Email" class="flex items-center gap-3 hover:opacity-50 transition-all group">
+                            <a href="mailto:info@impexservices.co.in" aria-label="Email" class="flex items-center gap-3 hover:opacity-50 transition-all group" data-i18n-aria="aria.email">
                                 <span class="w-8 h-8 flex items-center justify-center border border-brand-dark/20 rounded-full group-hover:bg-brand-dark group-hover:text-brand-light transition-all">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                                 </span>
-                                <span class="text-sm font-medium">Email us</span>
+                                <span class="text-sm font-medium" data-i18n="footer.emailUs">Email us</span>
                             </a>
-                            <a href="tel:+919822912267" aria-label="Phone" class="flex items-center gap-3 hover:opacity-50 transition-all group">
+                            <a href="tel:+919822912267" aria-label="Phone" class="flex items-center gap-3 hover:opacity-50 transition-all group" data-i18n-aria="aria.phone">
                                 <span class="w-8 h-8 flex items-center justify-center border border-brand-dark/20 rounded-full group-hover:bg-brand-dark group-hover:text-brand-light transition-all">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                 </span>
-                                <span class="text-sm font-medium">Call us</span>
+                                <span class="text-sm font-medium" data-i18n="footer.callUs">Call us</span>
                             </a>
                         </div>
                     </div>
@@ -299,8 +320,8 @@
 
             <!-- Bottom Section -->
             <div class="flex flex-col-reverse md:flex-row justify-between items-center text-center md:text-left gap-4 text-[10px] uppercase tracking-widest text-brand-dark w-full">
-                <p>&copy; 2026 <strong>Impex Multiservices</strong> All Rights Reserved.</p>
-                <a href="tel:+919822912267" class="font-semibold text-brand-dark hover:opacity-50 transition-opacity text-xs md:text-sm">+91 98229 12267</a>
+                <p>&copy; 2026 <strong data-i18n="alt.impexMultiservices">Impex Multiservices</strong> All Rights Reserved.</p>
+                <a href="tel:+919822912267" class="font-semibold text-brand-dark hover:opacity-50 transition-opacity text-xs md:text-sm" data-i18n="footer.phone">+91 98229 12267</a>
             </div>
             
         </div>
@@ -308,6 +329,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/i18n.js"></script>
     <script src="assets/js/script.js"></script>
     <script src="assets/js/portfolio.js"></script>
 </body>

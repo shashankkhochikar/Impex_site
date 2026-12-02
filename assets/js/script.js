@@ -2,14 +2,32 @@
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SERVICE_LINKS = [
-  { href: "tv-advertising.html", label: "TV Advertising" },
-  { href: "digital-marketing.html", label: "Digital Marketing" },
-  { href: "branding.html", label: "Branding" },
-  { href: "printing.html", label: "Printing" },
-  { href: "consulting.html", label: "Consulting" },
-  { href: "software-development.html", label: "Software Development" },
+const SERVICE_LINK_DEFS = [
+  { href: "tv-advertising.html", key: "services.tvAdvertising", fallback: "TV Advertising" },
+  { href: "digital-marketing.html", key: "services.digitalMarketing", fallback: "Digital Marketing" },
+  { href: "branding.html", key: "services.branding", fallback: "Branding" },
+  { href: "printing.html", key: "services.printing", fallback: "Printing" },
+  { href: "consulting.html", key: "services.consulting", fallback: "Consulting" },
+  { href: "software-development.html", key: "services.softwareDevelopment", fallback: "Software Development" },
 ];
+
+function i18nText(key, fallback) {
+  if (window.ImpexI18n && typeof window.ImpexI18n.t === "function") {
+    return window.ImpexI18n.t(key, fallback);
+  }
+  return fallback;
+}
+
+function getServiceLinks() {
+  return SERVICE_LINK_DEFS.map((s) => ({
+    href: s.href,
+    label: i18nText(s.key, s.fallback),
+    key: s.key,
+  }));
+}
+
+/** @deprecated use getServiceLinks(); kept for any external refs */
+const SERVICE_LINKS = SERVICE_LINK_DEFS.map((s) => ({ href: s.href, label: s.fallback }));
 
 function currentPage() {
   const path = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -17,7 +35,14 @@ function currentPage() {
 }
 
 function isServiceDetail(page) {
-  return SERVICE_LINKS.some((s) => s.href === page);
+  return SERVICE_LINK_DEFS.some((s) => s.href === page);
+}
+
+function bootNav() {
+  enhanceServicesDropdown();
+  enhanceMobileServices();
+  markActiveNav();
+  initMobileMenu();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -29,11 +54,23 @@ document.addEventListener("DOMContentLoaded", () => {
     delay: 0.2,
   });
 
-  enhanceServicesDropdown();
-  enhanceMobileServices();
-  markActiveNav();
-  initMobileMenu();
+  bootNav();
 });
+
+document.addEventListener("impex:langchange", () => {
+  refreshInjectedNavLabels();
+});
+
+document.addEventListener("impex:i18nready", () => {
+  refreshInjectedNavLabels();
+});
+
+function refreshInjectedNavLabels() {
+  document.querySelectorAll("[data-i18n-nav]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-nav");
+    if (key) el.textContent = i18nText(key, el.textContent);
+  });
+}
 
 function enhanceServicesDropdown() {
   document.querySelectorAll("header nav > a[href='services.html']").forEach((link) => {
@@ -53,15 +90,17 @@ function enhanceServicesDropdown() {
     const all = document.createElement("a");
     all.href = "services.html";
     all.className = "nav-services__item";
-    all.textContent = "All Services";
+    all.textContent = i18nText("nav.allServices", "All Services");
+    all.setAttribute("data-i18n-nav", "nav.allServices");
     all.setAttribute("role", "menuitem");
     menu.appendChild(all);
 
-    SERVICE_LINKS.forEach((s) => {
+    getServiceLinks().forEach((s) => {
       const a = document.createElement("a");
       a.href = s.href;
       a.className = "nav-services__item";
       a.textContent = s.label;
+      a.setAttribute("data-i18n-nav", s.key);
       a.setAttribute("role", "menuitem");
       menu.appendChild(a);
     });
@@ -91,20 +130,23 @@ function enhanceMobileServices() {
 
   const label = document.createElement("span");
   label.className = "text-xs font-semibold uppercase tracking-widest text-gray-500 py-1";
-  label.textContent = "Services";
+  label.textContent = i18nText("nav.services", "Services");
+  label.setAttribute("data-i18n-nav", "nav.services");
   block.appendChild(label);
 
   const all = document.createElement("a");
   all.href = "services.html";
   all.className = "text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1";
-  all.textContent = "All Services";
+  all.textContent = i18nText("nav.allServices", "All Services");
+  all.setAttribute("data-i18n-nav", "nav.allServices");
   block.appendChild(all);
 
-  SERVICE_LINKS.forEach((s) => {
+  getServiceLinks().forEach((s) => {
     const a = document.createElement("a");
     a.href = s.href;
     a.className = "text-xs font-semibold uppercase tracking-widest text-gray-400 hover:text-white transition-colors py-1";
     a.textContent = s.label;
+    a.setAttribute("data-i18n-nav", s.key);
     block.appendChild(a);
   });
 
