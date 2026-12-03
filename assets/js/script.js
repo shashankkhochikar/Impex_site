@@ -176,34 +176,66 @@ function enhanceMobileServices() {
   const overlay = document.getElementById("mobile-menu-overlay");
   if (!overlay || overlay.querySelector(".mobile-services")) return;
 
-  const servicesLink = overlay.querySelector("a[href='services.html']");
+  const servicesLink =
+    overlay.querySelector(".site-mobile-menu__services-seed") ||
+    overlay.querySelector("a[href='services.html']");
   if (!servicesLink) return;
 
+  const panelId = "mobile-services-panel";
   const block = document.createElement("div");
-  block.className = "mobile-services flex flex-col items-center gap-3 w-full px-4";
+  block.className = "mobile-services";
 
-  const label = document.createElement("span");
-  label.className = "text-xs font-semibold uppercase tracking-widest text-gray-500 py-1";
-  label.textContent = i18nText("nav.services", "Services");
-  label.setAttribute("data-i18n-nav", "nav.services");
-  block.appendChild(label);
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "mobile-services__toggle";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", panelId);
+
+  const toggleLabel = document.createElement("span");
+  toggleLabel.textContent = i18nText("nav.services", "Services");
+  toggleLabel.setAttribute("data-i18n-nav", "nav.services");
+  toggle.appendChild(toggleLabel);
+
+  const chevron = document.createElement("span");
+  chevron.className = "mobile-services__chevron";
+  chevron.setAttribute("aria-hidden", "true");
+  chevron.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>';
+  toggle.appendChild(chevron);
+
+  const panel = document.createElement("div");
+  panel.id = panelId;
+  panel.className = "mobile-services__panel";
+  panel.hidden = true;
 
   const all = document.createElement("a");
   all.href = "services.html";
-  all.className = "text-xs font-semibold uppercase tracking-widest hover:text-gray-400 transition-colors py-1";
   all.textContent = i18nText("nav.allServices", "All Services");
   all.setAttribute("data-i18n-nav", "nav.allServices");
-  block.appendChild(all);
+  panel.appendChild(all);
 
   getServiceLinks().forEach((s) => {
     const a = document.createElement("a");
     a.href = s.href;
-    a.className = "text-xs font-semibold uppercase tracking-widest text-gray-400 hover:text-white transition-colors py-1";
     a.textContent = s.label;
     a.setAttribute("data-i18n-nav", s.key);
-    block.appendChild(a);
+    panel.appendChild(a);
   });
 
+  const setOpen = (open) => {
+    block.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    panel.hidden = !open;
+  };
+
+  toggle.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setOpen(!block.classList.contains("is-open"));
+  });
+
+  block.appendChild(toggle);
+  block.appendChild(panel);
   servicesLink.replaceWith(block);
 }
 
@@ -256,8 +288,10 @@ function initMobileMenu() {
   };
 
   const openMenu = () => {
-    overlay.classList.remove("opacity-0", "pointer-events-none", "translate-y-[-10px]");
-    overlay.classList.add("opacity-100", "pointer-events-auto", "translate-y-0");
+    overlay.hidden = false;
+    // Force reflow so the open transition runs after unhiding
+    void overlay.offsetWidth;
+    overlay.classList.add("is-open");
     btn.setAttribute("aria-expanded", "true");
     setBodyLock(true);
     if (lines[0]) lines[0].style.transform = "translateY(3.5px) rotate(45deg)";
@@ -265,15 +299,17 @@ function initMobileMenu() {
   };
 
   const closeMenu = () => {
-    overlay.classList.remove("opacity-100", "pointer-events-auto", "translate-y-0");
-    overlay.classList.add("opacity-0", "pointer-events-none", "translate-y-[-10px]");
+    overlay.classList.remove("is-open");
     btn.setAttribute("aria-expanded", "false");
     setBodyLock(false);
     if (lines[0]) lines[0].style.transform = "none";
     if (lines[1]) lines[1].style.transform = "none";
+    window.setTimeout(() => {
+      if (!overlay.classList.contains("is-open")) overlay.hidden = true;
+    }, 300);
   };
 
-  const isOpen = () => overlay.classList.contains("opacity-100");
+  const isOpen = () => overlay.classList.contains("is-open");
 
   btn.setAttribute("aria-expanded", "false");
   btn.setAttribute("aria-controls", "mobile-menu-overlay");
@@ -284,29 +320,22 @@ function initMobileMenu() {
     else openMenu();
   });
 
-  overlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
-
-  // Re-bind after dynamic service links are injected
-  const observer = new MutationObserver(() => {
+  const bindCloseLinks = () => {
     overlay.querySelectorAll("a").forEach((a) => {
       if (a.dataset.closeBound) return;
       a.dataset.closeBound = "1";
       a.addEventListener("click", closeMenu);
     });
-  });
+  };
+
+  bindCloseLinks();
+
+  // Re-bind after dynamic service links are injected
+  const observer = new MutationObserver(bindCloseLinks);
   observer.observe(overlay, { childList: true, subtree: true });
-  overlay.querySelectorAll("a").forEach((a) => {
-    a.dataset.closeBound = "1";
-  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isOpen()) closeMenu();
-  });
-
-  document.addEventListener("click", (e) => {
-    if (!isOpen()) return;
-    if (overlay.contains(e.target) || btn.contains(e.target)) return;
-    closeMenu();
   });
 
   const onBreakpointChange = () => {

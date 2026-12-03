@@ -3,9 +3,15 @@
 /* Soft scrollbar (prefer visible affordance for a11y) */
 html {
     overflow-x: clip;
-    --header-offset: 5.5rem;
+    --header-offset: 4.75rem;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}
+
+@media (min-width: 1024px) {
+    html {
+        --header-offset: 5.5rem;
+    }
 }
 
 ::-webkit-scrollbar {
@@ -48,6 +54,27 @@ html {
 
 .header-whatsapp {
     flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.header-whatsapp__icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+@media (max-width: 767px) {
+    .header-whatsapp {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .header-whatsapp__icon {
+        width: 0.9rem;
+        height: 0.9rem;
+    }
 }
 
 body {
@@ -62,22 +89,46 @@ body.mobile-menu-open {
 
 /* Transparent gradient header — solid at top, fades out */
 .site-header {
+    z-index: 60;
     background: linear-gradient(
         to bottom,
-        rgba(10, 10, 10, 0.92) 0%,
-        rgba(10, 10, 10, 0.55) 45%,
-        rgba(10, 10, 10, 0.15) 75%,
+        rgba(10, 10, 10, 0.94) 0%,
+        rgba(10, 10, 10, 0.72) 40%,
+        rgba(10, 10, 10, 0.28) 72%,
         transparent 100%
     );
     border-bottom: none;
-    padding-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
+}
+
+@media (min-width: 1024px) {
+    .site-header {
+        padding-bottom: 1.25rem;
+        background: linear-gradient(
+            to bottom,
+            rgba(10, 10, 10, 0.92) 0%,
+            rgba(10, 10, 10, 0.55) 45%,
+            rgba(10, 10, 10, 0.15) 75%,
+            transparent 100%
+        );
+    }
+}
+
+.site-header__actions,
+#mobile-menu-btn {
+    position: relative;
+    z-index: 61;
+}
+
+.site-header__actions {
+    min-width: 0;
 }
 
 /* Frosted chip behind header logo only (footer stays unwrapped) */
 .site-logo-wrap {
     display: inline-flex;
     align-items: center;
-    padding: 0.45rem 0.75rem;
+    padding: 0.35rem 0.55rem;
     border-radius: 0.75rem;
     border: none;
     background:
@@ -90,6 +141,12 @@ body.mobile-menu-open {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     animation: site-logo-fade-in 0.7s ease-out both;
+}
+
+@media (min-width: 1024px) {
+    .site-logo-wrap {
+        padding: 0.45rem 0.75rem;
+    }
 }
 
 @keyframes site-logo-fade-in {
@@ -109,14 +166,199 @@ body.mobile-menu-open {
     }
 }
 
-/* Mobile / tablet menu panel */
+/* Mobile / tablet full-screen menu sheet */
 .site-mobile-menu {
-    top: var(--header-offset);
-    max-height: calc(100dvh - var(--header-offset) - 1rem);
-    width: min(280px, calc(100vw - 2rem));
-    overflow-y: auto;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    z-index: 55;
+    background: #0a0a0a;
+    color: #fff;
+    overflow: hidden;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
+    transform: translateY(-12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.site-mobile-menu[hidden] {
+    display: none !important;
+}
+
+.site-mobile-menu.is-open {
+    display: flex !important;
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.site-mobile-menu__inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: calc(var(--header-offset) + 0.5rem) 1.5rem 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.site-mobile-menu__tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    max-width: 28rem;
+    margin: 0 auto 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.site-mobile-menu__tools .lang-toggle {
+    min-width: 9.75rem;
+    height: 2.35rem;
+}
+
+.site-mobile-menu__tools .lang-toggle__full {
+    display: inline;
+}
+
+.site-mobile-menu__tools .lang-toggle__short {
+    display: none;
+}
+
+.site-mobile-menu__whatsapp {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 44px;
+    min-height: 44px;
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.site-mobile-menu__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    width: 100%;
+    max-width: 28rem;
+    margin: 0 auto;
+    padding-top: 0.25rem;
+}
+
+.site-mobile-menu__link {
+    display: block;
+    width: 100%;
+    padding: 0.9rem 0.15rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.site-mobile-menu__link:hover,
+.site-mobile-menu__link:focus-visible {
+    color: #d1d5db;
+}
+
+.site-mobile-menu__link.nav-link--active {
+    text-decoration: underline;
+    text-underline-offset: 0.35rem;
+}
+
+.site-mobile-menu__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.5rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 9999px;
+    background: #fff;
+    color: #0a0a0a;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.site-mobile-menu__cta:hover {
+    background: #d1d5db;
+}
+
+.mobile-services {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobile-services__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.9rem 0.15rem;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: left;
+}
+
+.mobile-services__chevron {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    opacity: 0.7;
+    transition: transform 0.25s ease;
+}
+
+.mobile-services.is-open .mobile-services__chevron {
+    transform: rotate(180deg);
+}
+
+.mobile-services__panel {
+    display: none;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.15rem 0 0.85rem 0.85rem;
+}
+
+.mobile-services.is-open .mobile-services__panel {
+    display: flex;
+}
+
+.mobile-services__panel a {
+    display: block;
+    padding: 0.65rem 0.15rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.mobile-services__panel a:hover,
+.mobile-services__panel a:focus-visible,
+.mobile-services__panel a.nav-link--active {
+    color: #fff;
 }
 
 /* Footer link columns — stack on phones */
@@ -540,6 +782,14 @@ html.i18n-pending body {
     -webkit-tap-highlight-color: transparent;
 }
 
+.lang-toggle__short {
+    display: none;
+}
+
+.lang-toggle__full {
+    display: inline;
+}
+
 .lang-toggle:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 3px;
@@ -655,15 +905,46 @@ html[data-lang="mr"] .nav-services__item {
     letter-spacing: 0.04em;
 }
 
+@media (max-width: 480px) {
+    .lang-toggle {
+        min-width: 7.75rem;
+        height: 2rem;
+    }
+
+    .lang-toggle__option {
+        font-size: 0.65rem;
+        padding: 0 0.45rem;
+    }
+
+    .lang-toggle__option[data-lang-option="mr"] {
+        font-size: 0.7rem;
+    }
+}
+
 @media (max-width: 380px) {
     .lang-toggle {
-        min-width: 8.25rem;
+        min-width: 5.5rem;
         height: 1.95rem;
     }
 
     .lang-toggle__option {
-        font-size: 0.62rem;
-        padding: 0 0.4rem;
+        font-size: 0.68rem;
+        padding: 0 0.3rem;
+        letter-spacing: 0.06em;
+    }
+
+    .lang-toggle__option[data-lang-option="mr"] {
+        font-family: inherit;
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+    }
+
+    .lang-toggle__full {
+        display: none;
+    }
+
+    .lang-toggle__short {
+        display: inline;
     }
 }
 
